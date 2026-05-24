@@ -1,0 +1,8 @@
+.env
+
+# Build artifacts
+*.exe
+testbuild
+
+# Local editor/tool settings
+.claude/

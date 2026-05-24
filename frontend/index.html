@@ -1,0 +1,3421 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#6b5dff" />
+  <link rel="manifest" href="/manifest.json" />
+  <title>Lumen — Longevity & Asthma Intelligence</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f5ff;
+      --bg-deep: #ecebff;
+      --lavender: #c7b9ff;
+      --lavender-soft: #e2dcff;
+      --cyan: #a8e6f0;
+      --cyan-soft: #d4f1f6;
+      --pink: #ffd6e7;
+      --pink-soft: #ffe7f0;
+      --mint: #b8f0d4;
+      --indigo: #6b5dff;
+      --indigo-deep: #4338ca;
+      --ink: #1a1830;
+      --ink-soft: #4b4866;
+      --ink-mute: #8983a8;
+      --line: rgba(123, 117, 168, 0.16);
+      --glass: rgba(255, 255, 255, 0.62);
+      --glass-strong: rgba(255, 255, 255, 0.82);
+      --glow-indigo: 0 0 60px rgba(107, 93, 255, 0.25);
+      --glow-cyan: 0 0 60px rgba(168, 230, 240, 0.45);
+      --glow-pink: 0 0 60px rgba(255, 214, 231, 0.5);
+      --shadow-soft: 0 12px 48px rgba(75, 72, 102, 0.08);
+      --shadow-floating: 0 24px 80px rgba(67, 56, 202, 0.18);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body { overflow-x: hidden; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      position: relative;
+      letter-spacing: -0.01em;
+    }
+
+    /* ============== FUTURISTIC ANIMATED BACKGROUND ============== */
+    .bg-aurora {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.55;
+      animation: drift 28s ease-in-out infinite;
+    }
+    .orb.o1 { width: 540px; height: 540px; background: var(--lavender); top: -120px; left: -120px; animation-delay: 0s; }
+    .orb.o2 { width: 480px; height: 480px; background: var(--cyan); top: 18%; right: -140px; animation-delay: -7s; }
+    .orb.o3 { width: 420px; height: 420px; background: var(--pink); bottom: -120px; left: 22%; animation-delay: -14s; }
+    .orb.o4 { width: 360px; height: 360px; background: var(--mint); bottom: 20%; right: 28%; opacity: 0.35; animation-delay: -20s; }
+
+    @keyframes drift {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(50px, -40px) scale(1.08); }
+      66% { transform: translate(-30px, 60px) scale(0.94); }
+    }
+
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background-image:
+        linear-gradient(rgba(107, 93, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(107, 93, 255, 0.04) 1px, transparent 1px);
+      background-size: 64px 64px;
+      pointer-events: none;
+      mask-image: radial-gradient(circle at 50% 30%, black 0%, transparent 70%);
+    }
+
+    /* ============== NAVIGATION ============== */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      background: rgba(246, 245, 255, 0.72);
+      border-bottom: 1px solid var(--line);
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+    .nav-logo .glyph {
+      width: 38px; height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--indigo) 0%, var(--lavender) 50%, var(--cyan) 100%);
+      box-shadow: var(--glow-indigo);
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .nav-logo .glyph::after {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.5), transparent 60%);
+    }
+    .nav-logo .glyph span { position: relative; z-index: 1; font-size: 18px; }
+    .nav-logo small {
+      display: block;
+      font-size: 0.65rem;
+      font-weight: 500;
+      color: var(--ink-mute);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-top: 1px;
+    }
+    .nav-tabs {
+      display: flex;
+      gap: 2px;
+      background: rgba(255, 255, 255, 0.55);
+      padding: 5px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+    }
+    .nav-tab {
+      padding: 8px 14px;
+      border: none;
+      background: transparent;
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--ink-soft);
+      transition: all 0.25s cubic-bezier(.4,0,.2,1);
+      white-space: nowrap;
+    }
+    .nav-tab:hover { color: var(--ink); background: rgba(255,255,255,0.7); }
+    .nav-tab.active {
+      background: white;
+      color: var(--indigo-deep);
+      box-shadow: 0 2px 12px rgba(67, 56, 202, 0.12);
+      font-weight: 600;
+    }
+    .nav-user { display: flex; align-items: center; gap: 12px; }
+    .user-badge {
+      display: flex; align-items: center; gap: 10px;
+      background: rgba(255, 255, 255, 0.7);
+      padding: 6px 14px 6px 6px;
+      border-radius: 24px;
+      border: 1px solid var(--line);
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+    .avatar {
+      width: 30px; height: 30px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--indigo), var(--lavender));
+      display: flex; align-items: center; justify-content: center;
+      color: white; font-size: 12px; font-weight: 700;
+    }
+    .btn-logout {
+      padding: 8px 16px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.5);
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.84rem;
+      color: var(--ink-soft);
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+    .btn-logout:hover { background: white; color: var(--indigo-deep); border-color: var(--indigo); }
+
+    /* ============== PAGES ============== */
+    .page { display: none; padding: 2rem; max-width: 1280px; margin: 0 auto; }
+    .page.active { display: block; animation: fadeUp 0.5s cubic-bezier(.16,1,.3,1); }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ============== AUTH PAGE ============== */
+    #auth-page {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 2rem;
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+    }
+    .auth-container {
+      width: 100%;
+      max-width: 460px;
+      background: var(--glass-strong);
+      backdrop-filter: blur(40px) saturate(180%);
+      -webkit-backdrop-filter: blur(40px) saturate(180%);
+      border-radius: 28px;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-floating);
+      overflow: hidden;
+    }
+    .auth-header {
+      padding: 2.5rem 2.5rem 1.5rem;
+      text-align: center;
+      position: relative;
+    }
+    .auth-header .big-glyph {
+      width: 84px; height: 84px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, var(--indigo), var(--lavender) 50%, var(--cyan));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 40px;
+      margin: 0 auto 1.5rem;
+      box-shadow: var(--glow-indigo), 0 8px 32px rgba(67, 56, 202, 0.25);
+      position: relative;
+      overflow: hidden;
+    }
+    .auth-header .big-glyph::after {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(circle at 30% 25%, rgba(255,255,255,0.6), transparent 60%);
+    }
+    .auth-header .big-glyph span { position: relative; z-index: 1; }
+    .auth-header h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2.1rem;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 0.4rem;
+    }
+    .auth-header p { color: var(--ink-mute); font-size: 0.95rem; font-weight: 400; }
+    .auth-tabs { display: flex; border-bottom: 1px solid var(--line); }
+    .auth-tab {
+      flex: 1; padding: 14px; border: none;
+      background: transparent; cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.92rem; font-weight: 500;
+      color: var(--ink-mute);
+      transition: all 0.25s;
+      border-bottom: 2px solid transparent;
+    }
+    .auth-tab.active { color: var(--indigo-deep); border-bottom-color: var(--indigo); font-weight: 600; }
+    .auth-body { padding: 2rem 2.5rem 2.5rem; }
+    .auth-form { display: none; }
+    .auth-form.active { display: block; animation: fadeUp 0.3s ease; }
+    .form-group { margin-bottom: 1.1rem; }
+    .form-label {
+      display: block; margin-bottom: 0.4rem;
+      font-size: 0.82rem; font-weight: 500;
+      color: var(--ink-soft);
+      letter-spacing: 0.01em;
+    }
+    .form-input {
+      width: 100%; padding: 13px 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem; color: var(--ink);
+      background: rgba(255, 255, 255, 0.7);
+      transition: all 0.2s;
+      outline: none;
+    }
+    .form-input:focus {
+      border-color: var(--indigo);
+      background: white;
+      box-shadow: 0 0 0 4px rgba(107, 93, 255, 0.12);
+    }
+    .btn-primary {
+      width: 100%; padding: 14px;
+      background: linear-gradient(135deg, var(--indigo) 0%, var(--indigo-deep) 100%);
+      color: white; border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.98rem; font-weight: 600;
+      transition: all 0.25s cubic-bezier(.4,0,.2,1);
+      box-shadow: 0 8px 24px rgba(67, 56, 202, 0.3), var(--glow-indigo);
+      margin-top: 0.5rem;
+      letter-spacing: -0.005em;
+    }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 12px 32px rgba(67, 56, 202, 0.4), var(--glow-indigo); }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+    .auth-error {
+      background: rgba(255, 214, 231, 0.5);
+      border: 1px solid var(--pink);
+      color: #9f1239;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      margin-bottom: 1rem;
+      display: none;
+    }
+    .spinner {
+      display: inline-block;
+      width: 16px; height: 16px;
+      border: 2px solid rgba(255,255,255,.35);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ============== GLASS CARDS ============== */
+    .glass {
+      background: var(--glass);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+    .glass.strong {
+      background: var(--glass-strong);
+    }
+    .glass::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.8), transparent);
+    }
+
+    /* ============== HERO LONGEVITY HUB ============== */
+    .hub-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    @media (max-width: 980px) { .hub-grid { grid-template-columns: 1fr; } }
+
+    .hero-card {
+      padding: 2.5rem 2.5rem;
+      background: linear-gradient(135deg, rgba(199, 185, 255, 0.6), rgba(168, 230, 240, 0.5));
+      backdrop-filter: blur(24px);
+      border-radius: 28px;
+      border: 1px solid rgba(255,255,255,0.6);
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+    }
+    .hero-card::after {
+      content: '';
+      position: absolute;
+      width: 280px; height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.7), transparent 60%);
+      right: -100px; top: -100px;
+      pointer-events: none;
+    }
+    .pill-row { display: flex; gap: 8px; margin-bottom: 1.1rem; flex-wrap: wrap; }
+    .pill {
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 100px;
+      background: rgba(255,255,255,0.7);
+      color: var(--indigo-deep);
+      border: 1px solid rgba(255,255,255,0.8);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .pill.live { background: rgba(184, 240, 212, 0.7); color: #047857; }
+    .pill.ai { background: linear-gradient(135deg, var(--lavender-soft), var(--cyan-soft)); color: var(--indigo-deep); }
+
+    .hub-greeting {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2.4rem;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 0.6rem;
+    }
+    .hub-sub {
+      color: var(--ink-soft);
+      font-size: 1.02rem;
+      line-height: 1.55;
+      max-width: 540px;
+      margin-bottom: 1.5rem;
+    }
+    .hub-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn-soft {
+      padding: 11px 22px;
+      border-radius: 100px;
+      border: none;
+      background: white;
+      color: var(--ink);
+      font-family: 'Inter', sans-serif;
+      font-weight: 600; font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.25s;
+      box-shadow: 0 2px 12px rgba(75, 72, 102, 0.1);
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-soft:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(67, 56, 202, 0.2); }
+    .btn-soft.primary {
+      background: linear-gradient(135deg, var(--indigo), var(--indigo-deep));
+      color: white;
+      box-shadow: 0 8px 20px rgba(67, 56, 202, 0.3), var(--glow-indigo);
+    }
+    .btn-soft.danger {
+      background: linear-gradient(135deg, #ff8fa3, #ff6b8b);
+      color: white;
+      box-shadow: 0 8px 20px rgba(255, 107, 139, 0.35);
+    }
+
+    /* ============== RISK GAUGE ============== */
+    .gauge-card {
+      padding: 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .gauge-wrap {
+      width: 240px; height: 240px;
+      margin: 0.5rem auto;
+      position: relative;
+    }
+    .gauge-ring {
+      width: 100%; height: 100%;
+      transform: rotate(-90deg);
+    }
+    .gauge-track {
+      fill: none;
+      stroke: rgba(107, 93, 255, 0.08);
+      stroke-width: 14;
+      stroke-linecap: round;
+    }
+    .gauge-fill {
+      fill: none;
+      stroke: url(#gradient-gauge);
+      stroke-width: 14;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 1.2s cubic-bezier(.16,1,.3,1);
+    }
+    .gauge-text {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .gauge-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 3.4rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      line-height: 1;
+    }
+    .gauge-num small { font-size: 1.1rem; color: var(--ink-mute); font-weight: 500; }
+    .gauge-label {
+      font-size: 0.82rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-mute);
+      margin-top: 6px;
+      font-weight: 600;
+    }
+    .gauge-status {
+      margin-top: 1.2rem;
+      padding: 12px 18px;
+      border-radius: 14px;
+      background: var(--glass-strong);
+      border: 1px solid var(--line);
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .gauge-action {
+      margin-top: 0.8rem;
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+      line-height: 1.5;
+      padding: 0 0.5rem;
+    }
+    .pulse-dot {
+      display: inline-block;
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      margin-right: 6px;
+      animation: pulse 1.4s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); }
+      50% { opacity: 0.7; box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+    }
+
+    /* ============== STAT TILES ============== */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    @media (max-width: 980px) { .stat-grid { grid-template-columns: repeat(2, 1fr); } }
+    .stat-tile {
+      padding: 1.4rem;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(.16,1,.3,1);
+    }
+    .stat-tile:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-floating);
+      border-color: rgba(107, 93, 255, 0.3);
+    }
+    .stat-icon {
+      width: 44px; height: 44px;
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px;
+      margin-bottom: 0.9rem;
+    }
+    .stat-icon.lavender { background: linear-gradient(135deg, var(--lavender-soft), var(--lavender)); }
+    .stat-icon.cyan { background: linear-gradient(135deg, var(--cyan-soft), var(--cyan)); }
+    .stat-icon.pink { background: linear-gradient(135deg, var(--pink-soft), var(--pink)); }
+    .stat-icon.mint { background: linear-gradient(135deg, #d8f7e6, var(--mint)); }
+    .stat-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.8rem; font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1;
+    }
+    .stat-num small { font-size: 0.95rem; color: var(--ink-mute); font-weight: 500; }
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--ink-soft);
+      margin-top: 6px;
+      font-weight: 500;
+    }
+    .stat-trend { font-size: 0.75rem; color: var(--ink-mute); margin-top: 4px; }
+    .stat-trend.up { color: #047857; }
+    .stat-trend.down { color: #be123c; }
+
+    /* ============== SECTION HEADERS ============== */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+      margin-top: 1rem;
+    }
+    .section-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.7rem;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .section-title small {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--indigo-deep);
+      background: rgba(199, 185, 255, 0.35);
+      padding: 4px 10px;
+      border-radius: 100px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: 1px solid rgba(107, 93, 255, 0.15);
+    }
+    .page-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2.4rem;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 0.5rem;
+    }
+    .page-sub {
+      color: var(--ink-soft);
+      font-size: 1rem;
+      margin-bottom: 2rem;
+      max-width: 700px;
+      line-height: 1.55;
+    }
+
+    /* ============== LUNGAGE PAGE ============== */
+    .lungage-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 1.5rem;
+    }
+    @media (max-width: 1000px) { .lungage-layout { grid-template-columns: 1fr; } }
+
+    .input-card { padding: 2rem; }
+    .input-row { margin-bottom: 1.2rem; }
+    .input-row label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--ink-soft);
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+    .input-row label .val {
+      font-family: 'Space Grotesk', sans-serif;
+      color: var(--indigo-deep);
+      font-weight: 700;
+    }
+    .slider {
+      width: 100%;
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 3px;
+      background: linear-gradient(90deg, var(--lavender) 0%, var(--cyan) 100%);
+      outline: none;
+    }
+    .slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      background: white;
+      border: 3px solid var(--indigo);
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(67, 56, 202, 0.3);
+      transition: all 0.2s;
+    }
+    .slider::-webkit-slider-thumb:hover { transform: scale(1.15); }
+    .slider::-moz-range-thumb {
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      background: white;
+      border: 3px solid var(--indigo);
+      cursor: pointer;
+    }
+
+    .input-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .input-select {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: rgba(255,255,255,0.7);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.92rem;
+      color: var(--ink);
+      cursor: pointer;
+      outline: none;
+    }
+    .input-select:focus { border-color: var(--indigo); }
+
+    .toggle-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .toggle-pill {
+      padding: 9px 16px;
+      border: 1px solid var(--line);
+      border-radius: 100px;
+      background: rgba(255,255,255,0.7);
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--ink-soft);
+      transition: all 0.2s;
+    }
+    .toggle-pill.active {
+      background: linear-gradient(135deg, var(--indigo), var(--indigo-deep));
+      color: white;
+      border-color: var(--indigo);
+      box-shadow: 0 4px 12px rgba(67, 56, 202, 0.25);
+    }
+
+    /* RESULT CARD */
+    .result-card { padding: 2rem; min-height: 100%; }
+    .age-display {
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      margin: 1rem 0 2rem;
+    }
+    .age-block { text-align: center; }
+    .age-block .lbl { font-size: 0.78rem; color: var(--ink-mute); letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; }
+    .age-block .num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 3.2rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      margin: 6px 0;
+    }
+    .age-block .num.lung { color: var(--indigo-deep); }
+    .age-block .num.chrono { color: var(--ink); }
+    .age-divider {
+      width: 1px;
+      height: 80px;
+      background: linear-gradient(to bottom, transparent, var(--line), transparent);
+    }
+    .age-delta {
+      padding: 10px 18px;
+      border-radius: 100px;
+      background: var(--pink-soft);
+      color: #9f1239;
+      font-weight: 600;
+      font-size: 0.92rem;
+      display: inline-block;
+      margin-top: 6px;
+    }
+    .age-delta.good { background: #d8f7e6; color: #047857; }
+    .age-delta.bad { background: var(--pink-soft); color: #9f1239; }
+
+    .metrics-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 0.8rem;
+      margin-bottom: 1.5rem;
+    }
+    .metric-mini {
+      padding: 1rem;
+      background: rgba(255,255,255,0.6);
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      text-align: center;
+    }
+    .metric-mini .lbl { font-size: 0.7rem; color: var(--ink-mute); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; margin-bottom: 4px; }
+    .metric-mini .val { font-family: 'Space Grotesk', sans-serif; font-size: 1.3rem; font-weight: 700; color: var(--ink); }
+    .metric-mini .sub { font-size: 0.74rem; color: var(--ink-mute); margin-top: 2px; }
+
+    .narrative-box {
+      background: linear-gradient(135deg, rgba(199,185,255,0.25), rgba(168,230,240,0.25));
+      border: 1px solid rgba(107, 93, 255, 0.15);
+      padding: 1.2rem 1.4rem;
+      border-radius: 16px;
+      font-size: 0.93rem;
+      line-height: 1.65;
+      color: var(--ink);
+      position: relative;
+      margin-bottom: 1rem;
+    }
+    .narrative-box::before {
+      content: '✨ Claude clinical reasoning';
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--indigo-deep);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .gold-tag {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 100px;
+      background: rgba(255, 214, 231, 0.5);
+      color: #9f1239;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border: 1px solid var(--pink);
+    }
+    .gold-tag.normal { background: #d8f7e6; color: #047857; border-color: var(--mint); }
+
+    .empty-msg {
+      text-align: center;
+      padding: 3rem 1.5rem;
+      color: var(--ink-mute);
+    }
+    .empty-msg .ico { font-size: 3rem; margin-bottom: 1rem; opacity: 0.5; }
+
+    /* ============== LONGEVITY IMPACT ============== */
+    .longevity-display {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    .impact-block {
+      padding: 1.5rem;
+      text-align: center;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.6);
+      border: 1px solid var(--line);
+    }
+    .impact-block .num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2.4rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+    .impact-block.lost .num { color: #be185d; }
+    .impact-block.recov .num { color: var(--indigo-deep); }
+    .impact-block.pct .num { color: #047857; }
+    .impact-block .lbl {
+      font-size: 0.78rem;
+      color: var(--ink-mute);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 600;
+      margin-top: 8px;
+    }
+    .impact-block .sub { font-size: 0.78rem; color: var(--ink-soft); margin-top: 4px; }
+
+    .bar-row { margin-top: 1.5rem; }
+    .bar-bg {
+      width: 100%;
+      height: 14px;
+      background: rgba(199, 185, 255, 0.2);
+      border-radius: 100px;
+      overflow: hidden;
+      position: relative;
+    }
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--indigo), var(--lavender), var(--cyan));
+      border-radius: 100px;
+      transition: width 1.5s cubic-bezier(.16,1,.3,1);
+    }
+    .bar-legend {
+      display: flex; justify-content: space-between;
+      margin-top: 8px;
+      font-size: 0.78rem;
+      color: var(--ink-mute);
+    }
+
+    /* ============== BIOMETRICS PANEL ============== */
+    .bio-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    @media (max-width: 980px) { .bio-layout { grid-template-columns: 1fr; } }
+
+    .watch-card {
+      padding: 2rem;
+      background: linear-gradient(135deg, rgba(26, 24, 48, 0.95), rgba(67, 56, 202, 0.85));
+      color: white;
+      border-radius: 28px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-floating), var(--glow-indigo);
+    }
+    .watch-card::before {
+      content: '';
+      position: absolute;
+      width: 320px; height: 320px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(168, 230, 240, 0.4), transparent 60%);
+      right: -120px; top: -120px;
+      filter: blur(40px);
+    }
+    .watch-card::after {
+      content: '';
+      position: absolute;
+      width: 260px; height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 214, 231, 0.3), transparent 60%);
+      left: -80px; bottom: -80px;
+      filter: blur(40px);
+    }
+    .watch-head {
+      display: flex; align-items: center; justify-content: space-between;
+      position: relative; z-index: 1;
+      margin-bottom: 1.5rem;
+    }
+    .watch-head .label {
+      font-size: 0.74rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.65);
+      font-weight: 600;
+    }
+    .watch-head .title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-top: 4px;
+    }
+    .watch-status {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 0.78rem;
+      padding: 6px 12px;
+      background: rgba(184, 240, 212, 0.2);
+      border: 1px solid rgba(184, 240, 212, 0.4);
+      border-radius: 100px;
+      font-weight: 500;
+    }
+    .vitals-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      position: relative; z-index: 1;
+    }
+    .vital {
+      padding: 1.2rem;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 18px;
+      backdrop-filter: blur(20px);
+    }
+    .vital .vlbl {
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.65);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .vital .vnum {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+    .vital .vnum small { font-size: 0.95rem; opacity: 0.7; font-weight: 500; margin-left: 4px; }
+    .vital .vsub { font-size: 0.78rem; opacity: 0.7; margin-top: 6px; }
+    .scenarios { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 1.5rem; position: relative; z-index: 1; }
+    .scenario-pill {
+      padding: 8px 14px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 100px;
+      color: white;
+      cursor: pointer;
+      font-size: 0.78rem;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+    .scenario-pill:hover { background: rgba(255,255,255,0.18); }
+    .scenario-pill.active { background: white; color: var(--indigo-deep); border-color: white; font-weight: 600; }
+
+    .trend-canvas {
+      height: 180px;
+      width: 100%;
+      background: rgba(255,255,255,0.04);
+      border-radius: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* ============== AIR QUALITY / POLLEN / TIPS reuse ============== */
+    .search-row { display: flex; gap: 10px; margin-bottom: 1.5rem; flex-wrap: wrap; }
+    .search-input {
+      flex: 1; min-width: 280px;
+      padding: 13px 18px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      background: var(--glass-strong);
+      backdrop-filter: blur(20px);
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--indigo); box-shadow: 0 0 0 4px rgba(107, 93, 255, 0.1); }
+    .empty-state {
+      text-align: center; padding: 4rem 1rem; color: var(--ink-mute);
+    }
+    .empty-state .big-emoji { font-size: 4rem; display: block; margin-bottom: 1rem; opacity: 0.6; }
+    .loading-state { text-align: center; padding: 4rem 1rem; color: var(--ink-soft); }
+    .big-spinner {
+      display: inline-block;
+      width: 36px; height: 36px;
+      border: 3px solid rgba(107, 93, 255, 0.15);
+      border-top-color: var(--indigo);
+      border-radius: 50%;
+      animation: spin 0.9s linear infinite;
+    }
+
+    /* AQI Hero */
+    .aqi-hero {
+      padding: 2.5rem;
+      border-radius: 24px;
+      color: white;
+      text-align: center;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow-floating);
+      position: relative;
+      overflow: hidden;
+    }
+    .aqi-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 30% 20%, rgba(255,255,255,0.25), transparent 50%);
+      pointer-events: none;
+    }
+    .aqi-score { font-family: 'Space Grotesk', sans-serif; font-size: 5rem; font-weight: 700; letter-spacing: -0.04em; }
+    .aqi-label { font-size: 1.3rem; font-weight: 700; margin-top: 0.5rem; }
+    .aqi-bar-wrap { margin-top: 2.2rem; max-width: 520px; margin-left: auto; margin-right: auto; }
+    .aqi-bar { height: 8px; background: rgba(255,255,255,0.25); border-radius: 100px; position: relative; }
+    .aqi-bar-indicator {
+      position: absolute; top: -4px;
+      width: 16px; height: 16px;
+      background: white;
+      border-radius: 50%;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      transform: translateX(-50%);
+    }
+    .aqi-bar-label { display: flex; justify-content: space-between; font-size: 0.74rem; opacity: 0.85; margin-bottom: 8px; }
+    .aqi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-bottom: 1.5rem; }
+    @media (max-width: 980px) { .aqi-grid { grid-template-columns: 1fr; } }
+    .aqi-card { padding: 1.5rem; }
+    .aqi-card h3 { font-family: 'DM Serif Display', serif; font-size: 1.15rem; margin-bottom: 1rem; color: var(--ink); }
+    .pollutant-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.7rem; }
+    .pollutant-item { padding: 0.8rem; background: rgba(255,255,255,0.6); border-radius: 12px; text-align: center; border: 1px solid var(--line); }
+    .p-name { font-size: 0.72rem; color: var(--ink-mute); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+    .p-value { font-family: 'Space Grotesk', sans-serif; font-size: 1.2rem; font-weight: 700; color: var(--ink); margin-top: 4px; }
+    .p-unit { font-size: 0.7rem; color: var(--ink-mute); }
+    .trigger-list { display: flex; flex-direction: column; gap: 8px; }
+    .trigger-item { padding: 10px 14px; background: rgba(255, 214, 231, 0.35); border-radius: 10px; font-size: 0.85rem; color: #9f1239; }
+    .trigger-item.safe { background: #d8f7e6; color: #047857; }
+
+    /* Pollen */
+    .pollen-day-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+    @media (max-width: 980px) { .pollen-day-grid { grid-template-columns: 1fr; } }
+    .pollen-card { padding: 1.5rem; }
+    .pollen-date-label { font-size: 0.78rem; font-weight: 600; color: var(--ink-mute); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 1rem; }
+    .pollen-hero-bar { padding: 1.2rem; border-radius: 14px; color: white; display: flex; align-items: center; gap: 14px; margin-bottom: 1rem; }
+    .pollen-score-circle { width: 52px; height: 52px; border-radius: 50%; background: rgba(255,255,255,0.25); display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-size: 1.4rem; font-weight: 700; backdrop-filter: blur(20px); }
+    .pollen-type-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; font-size: 0.88rem; border-bottom: 1px solid var(--line); }
+    .pollen-type-row:last-child { border-bottom: none; }
+    .pollen-type-name { display: flex; align-items: center; gap: 8px; color: var(--ink-soft); }
+    .pollen-dot { width: 8px; height: 8px; border-radius: 50%; }
+    .pollen-level { font-weight: 600; font-size: 0.82rem; }
+    .plant-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; background: rgba(255,255,255,0.6); border-radius: 100px; font-size: 0.78rem; color: var(--ink-soft); margin: 3px; border: 1px solid var(--line); }
+
+    /* Tips */
+    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 1.5rem; }
+    .filter-btn {
+      padding: 8px 16px;
+      background: rgba(255,255,255,0.6);
+      border: 1px solid var(--line);
+      border-radius: 100px;
+      cursor: pointer;
+      font-size: 0.84rem;
+      color: var(--ink-soft);
+      transition: all 0.2s;
+      font-weight: 500;
+    }
+    .filter-btn:hover { color: var(--ink); }
+    .filter-btn.active { background: linear-gradient(135deg, var(--indigo), var(--indigo-deep)); color: white; border-color: var(--indigo); }
+    .tips-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; }
+    .tip-card { padding: 1.5rem; transition: all 0.3s; }
+    .tip-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-floating); }
+    .tip-badge { font-size: 0.7rem; font-weight: 600; padding: 3px 9px; border-radius: 100px; }
+    .badge-critical { background: var(--pink-soft); color: #9f1239; }
+    .badge-moderate { background: #fef3c7; color: #92400e; }
+    .badge-low { background: #d8f7e6; color: #047857; }
+    .badge-emergency, .badge-prevention, .badge-medication, .badge-lifestyle, .badge-monitoring, .badge-environment, .badge-management, .badge-general { background: var(--lavender-soft); color: var(--indigo-deep); }
+    .tip-title { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1rem; color: var(--ink); margin-top: 8px; margin-bottom: 8px; }
+    .tip-content { font-size: 0.88rem; color: var(--ink-soft); line-height: 1.55; }
+
+    /* Emergency */
+    .location-bar { padding: 1.2rem 1.5rem; margin-bottom: 1.5rem; display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+    .location-info h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.1rem; color: var(--ink); margin-bottom: 2px; }
+    .location-info p { font-size: 0.82rem; color: var(--ink-mute); }
+    .btn-locate {
+      padding: 10px 18px;
+      background: linear-gradient(135deg, var(--indigo), var(--indigo-deep));
+      color: white; border: none; border-radius: 12px;
+      cursor: pointer;
+      font-size: 0.86rem; font-weight: 600;
+      box-shadow: 0 4px 14px rgba(67, 56, 202, 0.25);
+      transition: all 0.2s;
+    }
+    .btn-locate:hover { transform: translateY(-1px); }
+    .btn-refresh { padding: 10px 18px; background: rgba(255,255,255,0.7); border: 1px solid var(--line); border-radius: 12px; cursor: pointer; font-size: 0.86rem; font-weight: 500; color: var(--ink); }
+    .er-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1rem; }
+    .er-card { padding: 1.4rem; cursor: pointer; transition: all 0.3s; }
+    .er-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-floating); }
+    .er-name { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.02rem; color: var(--ink); }
+    .er-dist { background: var(--lavender-soft); color: var(--indigo-deep); padding: 4px 10px; border-radius: 100px; font-size: 0.78rem; font-weight: 600; }
+    .er-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+    .er-meta { font-size: 0.84rem; color: var(--ink-soft); margin-bottom: 8px; }
+    .er-meta-row { display: flex; gap: 8px; align-items: center; margin-bottom: 6px; }
+    .er-meta-row .icon { width: 16px; }
+    .er-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+    .wait-badge { padding: 4px 10px; border-radius: 100px; font-size: 0.74rem; font-weight: 600; }
+    .wait-low { background: #d8f7e6; color: #047857; }
+    .wait-mid { background: #fef3c7; color: #92400e; }
+    .wait-high { background: var(--pink-soft); color: #9f1239; }
+    .open-badge { padding: 2px 8px; border-radius: 100px; font-size: 0.72rem; font-weight: 600; }
+    .open-badge.open { background: #d8f7e6; color: #047857; }
+    .open-badge.closed { background: var(--pink-soft); color: #9f1239; }
+    .btn-directions { padding: 6px 12px; background: var(--indigo); color: white; border-radius: 100px; text-decoration: none; font-size: 0.78rem; font-weight: 600; }
+
+    /* Profile */
+    .profile-card { padding: 2.5rem; text-align: center; max-width: 500px; margin: 0 auto; }
+    .profile-avatar { width: 90px; height: 90px; border-radius: 50%; background: linear-gradient(135deg, var(--indigo), var(--lavender)); display: flex; align-items: center; justify-content: center; color: white; font-size: 2.2rem; font-weight: 700; margin: 0 auto 1.2rem; box-shadow: var(--glow-indigo); }
+    .profile-name { font-family: 'DM Serif Display', serif; font-size: 1.7rem; color: var(--ink); margin-bottom: 4px; }
+    .profile-email { color: var(--ink-mute); font-size: 0.92rem; margin-bottom: 1.5rem; }
+    .profile-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .meta-item { padding: 1rem; background: rgba(255,255,255,0.5); border-radius: 14px; border: 1px solid var(--line); }
+    .meta-item label { font-size: 0.72rem; color: var(--ink-mute); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; }
+    .meta-item p { font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: var(--ink); margin-top: 4px; }
+
+    /* SOS Modal */
+    .modal-overlay {
+      position: fixed; inset: 0;
+      background: rgba(26, 24, 48, 0.6);
+      backdrop-filter: blur(20px);
+      z-index: 300;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+    .modal-overlay.active { display: flex; }
+    .modal {
+      background: var(--glass-strong);
+      backdrop-filter: blur(40px) saturate(180%);
+      border: 1px solid rgba(255,255,255,0.4);
+      border-radius: 28px;
+      padding: 2rem;
+      max-width: 500px;
+      width: 100%;
+      box-shadow: var(--shadow-floating);
+    }
+    .modal h2 { font-family: 'DM Serif Display', serif; font-size: 1.7rem; color: var(--ink); }
+    .modal-steps { list-style: none; padding: 0; margin: 1.5rem 0; }
+    .modal-steps li { display: flex; gap: 12px; padding: 10px 0; font-size: 0.92rem; color: var(--ink-soft); align-items: flex-start; }
+    .step-num { width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg, var(--indigo), var(--indigo-deep)); color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.84rem; flex-shrink: 0; }
+    .btn-call-911 { display: block; text-align: center; padding: 14px; background: linear-gradient(135deg, #ff6b8b, #be123c); color: white; border-radius: 14px; font-weight: 700; text-decoration: none; margin-bottom: 1rem; box-shadow: 0 8px 24px rgba(225, 29, 72, 0.35); }
+    .btn-close-modal { width: 100%; padding: 12px; background: rgba(255,255,255,0.5); border: 1px solid var(--line); border-radius: 12px; cursor: pointer; font-weight: 500; color: var(--ink-soft); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(120%);
+      background: var(--ink);
+      color: white;
+      padding: 14px 22px;
+      border-radius: 14px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      box-shadow: var(--shadow-floating);
+      transition: transform 0.4s cubic-bezier(.16,1,.3,1);
+      z-index: 400;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+    .toast.success { background: linear-gradient(135deg, #10b981, #047857); }
+    .toast.error { background: linear-gradient(135deg, #ff6b8b, #be123c); }
+
+    /* Calc button */
+    .btn-calc {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, var(--indigo) 0%, var(--indigo-deep) 100%);
+      color: white;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 600;
+      transition: all 0.25s;
+      box-shadow: 0 10px 24px rgba(67, 56, 202, 0.3), var(--glow-indigo);
+      letter-spacing: -0.005em;
+      margin-top: 0.5rem;
+    }
+    .btn-calc:hover { transform: translateY(-2px); }
+    .btn-calc:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
+
+    /* SOS voice anim */
+    #voice-companion {
+      display: flex; flex-direction: column; align-items: center;
+      background: linear-gradient(135deg, rgba(255, 214, 231, 0.4), rgba(199, 185, 255, 0.3));
+      backdrop-filter: blur(20px);
+      padding: 20px;
+      border-radius: 18px;
+      margin-bottom: 1.5rem;
+      border: 1px solid rgba(255, 107, 139, 0.3);
+    }
+    #voice-status { font-weight: 700; color: var(--indigo-deep); margin-bottom: 14px; font-size: 1rem; }
+    #voice-anim {
+      width: 72px; height: 72px;
+      background: linear-gradient(135deg, var(--indigo), var(--indigo-deep));
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem; color: white; margin-bottom: 14px; cursor: pointer;
+      box-shadow: 0 8px 24px rgba(67, 56, 202, 0.4), var(--glow-indigo);
+      transition: transform 0.2s;
+    }
+    #voice-anim:hover { transform: scale(1.08); }
+    #voice-text { font-size: 0.92rem; color: var(--ink-soft); text-align: center; max-width: 260px; }
+
+    /* ============== MULTI-TRIGGER MONITOR ============== */
+    .trigger-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .trigger-tile {
+      padding: 1.3rem;
+      border-radius: 20px;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s cubic-bezier(.16,1,.3,1);
+    }
+    .trigger-tile:hover { transform: translateY(-3px); box-shadow: var(--shadow-floating); }
+    .trigger-tile::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: var(--accent, var(--lavender));
+    }
+    .trigger-tile .ti-head {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 0.8rem;
+    }
+    .trigger-tile .ti-icon {
+      font-size: 1.7rem;
+      width: 44px; height: 44px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.7);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .trigger-tile .ti-level {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 100px;
+      color: white;
+    }
+    .trigger-tile .ti-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      color: var(--ink);
+      font-size: 0.95rem;
+      letter-spacing: -0.01em;
+      margin-bottom: 4px;
+    }
+    .trigger-tile .ti-value {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+    .trigger-tile .ti-note {
+      font-size: 0.78rem;
+      color: var(--ink-soft);
+      line-height: 1.45;
+    }
+    .trigger-tile .ti-action {
+      margin-top: 10px;
+      padding: 6px 10px;
+      font-size: 0.74rem;
+      color: var(--indigo-deep);
+      background: rgba(199, 185, 255, 0.3);
+      border-radius: 8px;
+      font-weight: 500;
+    }
+
+    .month-strip {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+    .month-chip {
+      padding: 8px 14px;
+      border-radius: 100px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.55);
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--ink-soft);
+      transition: all 0.2s;
+    }
+    .month-chip:hover { color: var(--ink); }
+    .month-chip.active { background: linear-gradient(135deg, var(--indigo), var(--indigo-deep)); color: white; border-color: var(--indigo); }
+
+    /* ============== CRITICAL ALERT OVERLAY ============== */
+    .critical-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      background: rgba(190, 24, 93, 0.85);
+      backdrop-filter: blur(30px);
+      animation: criticalPulse 0.8s ease-in-out infinite;
+    }
+    .critical-overlay.active { display: flex; }
+    @keyframes criticalPulse {
+      0%, 100% { background: rgba(190, 24, 93, 0.85); }
+      50% { background: rgba(225, 29, 72, 0.85); }
+    }
+    .critical-card {
+      max-width: 480px;
+      width: 100%;
+      background: white;
+      border-radius: 28px;
+      padding: 2.5rem;
+      text-align: center;
+      box-shadow: 0 40px 100px rgba(0,0,0,0.4);
+    }
+    .critical-ico {
+      font-size: 4rem;
+      margin-bottom: 1rem;
+      animation: criticalShake 0.6s ease-in-out infinite;
+    }
+    @keyframes criticalShake {
+      0%, 100% { transform: rotate(-5deg) scale(1); }
+      50% { transform: rotate(5deg) scale(1.1); }
+    }
+    .critical-card h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2rem;
+      color: #be123c;
+      margin-bottom: 0.8rem;
+    }
+    .critical-card p {
+      font-size: 1.02rem;
+      color: var(--ink);
+      line-height: 1.55;
+      margin-bottom: 1.5rem;
+    }
+    .critical-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .critical-btn {
+      padding: 14px;
+      border-radius: 14px;
+      border: none;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.95rem;
+      font-family: 'Inter', sans-serif;
+    }
+    .critical-btn.danger { background: linear-gradient(135deg, #ff6b8b, #be123c); color: white; box-shadow: 0 8px 24px rgba(225, 29, 72, 0.4); }
+    .critical-btn.warn { background: linear-gradient(135deg, #f59e0b, #d97706); color: white; }
+    .critical-btn.calm { background: rgba(155, 155, 155, 0.15); color: var(--ink); border: 1px solid var(--line); }
+    .bypass-tag {
+      display: inline-block;
+      margin-bottom: 1rem;
+      padding: 5px 12px;
+      border-radius: 100px;
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    /* ============== INHALER GEOFENCE PANEL ============== */
+    .geofence-banner {
+      padding: 1.4rem;
+      background: linear-gradient(135deg, rgba(255, 214, 231, 0.6), rgba(199, 185, 255, 0.4));
+      border: 1px solid rgba(255, 107, 139, 0.25);
+      border-radius: 20px;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .geofence-banner.danger {
+      background: linear-gradient(135deg, rgba(255, 107, 139, 0.25), rgba(190, 24, 93, 0.15));
+      border-color: rgba(190, 24, 93, 0.4);
+      animation: warnPulse 2s ease-in-out infinite;
+    }
+    @keyframes warnPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.25); }
+      50% { box-shadow: 0 0 0 8px rgba(225, 29, 72, 0); }
+    }
+    .geofence-banner.safe {
+      background: linear-gradient(135deg, rgba(184, 240, 212, 0.6), rgba(168, 230, 240, 0.4));
+      border-color: rgba(4, 120, 87, 0.25);
+    }
+    .geo-ico { font-size: 2rem; }
+    .geo-text { flex: 1; min-width: 200px; }
+    .geo-text h4 { font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: var(--ink); margin-bottom: 4px; font-size: 1rem; }
+    .geo-text p { font-size: 0.86rem; color: var(--ink-soft); line-height: 1.5; }
+
+    .inhaler-check {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 10px;
+      margin-top: 1rem;
+    }
+    .check-item {
+      padding: 12px;
+      border-radius: 14px;
+      border: 2px solid var(--line);
+      background: rgba(255,255,255,0.7);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s;
+    }
+    .check-item:hover { border-color: var(--indigo); }
+    .check-item.checked {
+      background: linear-gradient(135deg, rgba(184, 240, 212, 0.6), rgba(168, 230, 240, 0.4));
+      border-color: #10b981;
+    }
+    .check-item .ico { font-size: 1.6rem; margin-bottom: 4px; }
+    .check-item .name { font-size: 0.82rem; font-weight: 600; color: var(--ink); }
+    .check-item .stat { font-size: 0.72rem; color: var(--ink-mute); margin-top: 2px; }
+
+    .home-zone-input {
+      display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+      margin-top: 0.8rem;
+    }
+
+    /* ============== SEASONAL CALENDAR ============== */
+    .calendar-strip {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 6px;
+      margin-bottom: 1.5rem;
+      padding: 1rem;
+      background: var(--glass);
+      border-radius: 20px;
+      border: 1px solid var(--line);
+    }
+    @media (max-width: 980px) {
+      .calendar-strip { grid-template-columns: repeat(6, 1fr); }
+    }
+    .calendar-cell {
+      padding: 14px 6px;
+      border-radius: 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: 2px solid transparent;
+      position: relative;
+    }
+    .calendar-cell:hover { transform: translateY(-2px); }
+    .calendar-cell.current { border-color: var(--indigo); box-shadow: 0 4px 16px rgba(67, 56, 202, 0.2); }
+    .calendar-cell .mname { font-size: 0.72rem; font-weight: 600; color: var(--ink); letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 6px; }
+    .calendar-cell .mscore { font-family: 'Space Grotesk', sans-serif; font-size: 1.3rem; font-weight: 700; letter-spacing: -0.02em; }
+    .calendar-cell .micons { font-size: 0.88rem; margin-top: 4px; opacity: 0.9; }
+
+    .season-detail {
+      padding: 1.8rem;
+      margin-bottom: 1.5rem;
+    }
+    .season-detail h3 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.5rem;
+      color: var(--ink);
+      margin-bottom: 0.5rem;
+    }
+    .trigger-list-season {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 1rem;
+    }
+    .trigger-chip-season {
+      padding: 12px 16px;
+      background: rgba(255,255,255,0.7);
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .trigger-chip-season .ico { font-size: 1.4rem; }
+    .trigger-chip-season .nm { font-size: 0.86rem; font-weight: 600; color: var(--ink); }
+
+    .prewarn-card {
+      padding: 1.5rem;
+      background: linear-gradient(135deg, rgba(255, 214, 231, 0.4), rgba(255, 247, 200, 0.4));
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      border-radius: 18px;
+      margin-bottom: 1.5rem;
+    }
+    .prewarn-card .lbl {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #92400e;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .prewarn-card p { color: var(--ink); font-size: 0.96rem; line-height: 1.55; }
+
+    /* ============== ATTACK PREDICTOR ============== */
+    .predict-hero {
+      padding: 2.5rem;
+      background: linear-gradient(135deg, rgba(26, 24, 48, 0.95) 0%, rgba(107, 93, 255, 0.85) 50%, rgba(168, 230, 240, 0.5) 100%);
+      color: white;
+      border-radius: 28px;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow-floating), var(--glow-indigo);
+      position: relative;
+      overflow: hidden;
+    }
+    .predict-hero::before, .predict-hero::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+    }
+    .predict-hero::before {
+      width: 360px; height: 360px;
+      background: rgba(255, 214, 231, 0.3);
+      top: -100px; right: -100px;
+    }
+    .predict-hero::after {
+      width: 280px; height: 280px;
+      background: rgba(168, 230, 240, 0.4);
+      bottom: -80px; left: -80px;
+    }
+    .predict-hero > * { position: relative; z-index: 1; }
+    .predict-prob {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 5.5rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
+    .predict-prob small { font-size: 1.6rem; opacity: 0.7; font-weight: 600; }
+    .predict-window {
+      display: inline-block;
+      padding: 8px 18px;
+      border-radius: 100px;
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.3);
+      backdrop-filter: blur(20px);
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-top: 0.5rem;
+    }
+    .predict-level {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2rem;
+      letter-spacing: -0.02em;
+      margin-top: 1rem;
+    }
+
+    .signal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 1.5rem;
+    }
+    .signal-card {
+      padding: 1.1rem;
+      border-radius: 16px;
+      background: var(--glass);
+      border: 1px solid var(--line);
+      position: relative;
+      overflow: hidden;
+    }
+    .signal-card.severity-severe { background: linear-gradient(135deg, rgba(255, 126, 168, 0.25), rgba(255, 214, 231, 0.4)); border-color: rgba(255, 107, 139, 0.4); }
+    .signal-card.severity-deviated { background: linear-gradient(135deg, rgba(255, 160, 126, 0.2), rgba(255, 224, 200, 0.4)); border-color: rgba(245, 158, 11, 0.3); }
+    .signal-card.severity-watch { background: linear-gradient(135deg, rgba(255, 212, 126, 0.18), rgba(255, 240, 200, 0.4)); border-color: rgba(245, 158, 11, 0.2); }
+    .signal-card.severity-normal { background: linear-gradient(135deg, rgba(184, 240, 212, 0.18), rgba(216, 247, 230, 0.4)); border-color: rgba(16, 185, 129, 0.2); }
+
+    .signal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+    .signal-ico { font-size: 1.5rem; }
+    .signal-sev {
+      font-size: 0.62rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 100px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .signal-sev.severity-severe { background: #be123c; color: white; }
+    .signal-sev.severity-deviated { background: #f59e0b; color: white; }
+    .signal-sev.severity-watch { background: #fef3c7; color: #92400e; }
+    .signal-sev.severity-normal { background: #d8f7e6; color: #047857; }
+    .signal-name { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 0.92rem; color: var(--ink); margin-bottom: 4px; }
+    .signal-vals { display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--ink-soft); margin-bottom: 6px; }
+    .signal-delta { font-family: 'Space Grotesk', sans-serif; font-size: 1.05rem; font-weight: 700; color: var(--ink); }
+    .signal-note { font-size: 0.72rem; color: var(--ink-mute); line-height: 1.45; margin-top: 6px; }
+
+    .scenario-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 10px;
+      margin-bottom: 1.5rem;
+    }
+    .scenario-card {
+      padding: 1rem;
+      border-radius: 14px;
+      border: 2px solid var(--line);
+      background: rgba(255,255,255,0.6);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.25s cubic-bezier(.16,1,.3,1);
+    }
+    .scenario-card:hover { transform: translateY(-2px); border-color: var(--indigo); }
+    .scenario-card.active { background: linear-gradient(135deg, var(--indigo), var(--indigo-deep)); color: white; border-color: var(--indigo); box-shadow: 0 8px 24px rgba(67, 56, 202, 0.35); }
+    .scenario-card .ico { font-size: 1.8rem; margin-bottom: 4px; }
+    .scenario-card .nm { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 0.84rem; }
+    .scenario-card .sub { font-size: 0.7rem; opacity: 0.7; margin-top: 2px; }
+
+    .citation-list {
+      padding: 1.2rem;
+      background: rgba(199, 185, 255, 0.15);
+      border: 1px solid rgba(107, 93, 255, 0.15);
+      border-radius: 14px;
+    }
+    .citation-list ul { list-style: none; padding: 0; margin-top: 8px; }
+    .citation-list li {
+      font-size: 0.8rem;
+      color: var(--ink-soft);
+      padding: 6px 0;
+      line-height: 1.5;
+      border-bottom: 1px dashed rgba(107, 93, 255, 0.15);
+    }
+    .citation-list li:last-child { border-bottom: none; }
+    .citation-list li::before { content: '📄 '; opacity: 0.6; }
+
+    /* ============== SMS PREVIEW ============== */
+    .phone-mock {
+      max-width: 320px;
+      margin: 1rem auto;
+      background: linear-gradient(135deg, #1a1830, #2a2748);
+      border-radius: 36px;
+      padding: 1.5rem 1rem 2rem;
+      box-shadow: 0 30px 80px rgba(26, 24, 48, 0.4);
+      position: relative;
+    }
+    .phone-mock::before {
+      content: '';
+      position: absolute;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 6px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 100px;
+    }
+    .phone-header {
+      text-align: center;
+      color: rgba(255,255,255,0.65);
+      font-size: 0.74rem;
+      margin: 1rem 0 1rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+    .sms-bubble {
+      background: white;
+      border-radius: 18px 18px 18px 4px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      max-width: 85%;
+      font-size: 0.84rem;
+      color: var(--ink);
+      line-height: 1.5;
+      position: relative;
+    }
+    .sms-time {
+      font-size: 0.68rem;
+      color: rgba(255,255,255,0.5);
+      text-align: center;
+      margin-bottom: 6px;
+      letter-spacing: 0.08em;
+      font-weight: 500;
+    }
+    .sms-from {
+      font-size: 0.7rem;
+      color: var(--ink-mute);
+      font-weight: 700;
+      margin-bottom: 4px;
+      letter-spacing: 0.04em;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      nav { padding: 0 1rem; }
+      .nav-tabs { display: none; }
+      .page { padding: 1rem; }
+      .page-title { font-size: 1.8rem; }
+      .hub-greeting { font-size: 1.8rem; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Animated background -->
+  <div class="bg-aurora">
+    <div class="orb o1"></div>
+    <div class="orb o2"></div>
+    <div class="orb o3"></div>
+    <div class="orb o4"></div>
+  </div>
+  <div class="bg-grid"></div>
+
+  <!-- Hidden SVG gradient defs -->
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <linearGradient id="gradient-gauge" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#6b5dff" />
+        <stop offset="50%" stop-color="#a8e6f0" />
+        <stop offset="100%" stop-color="#ffd6e7" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- AUTH PAGE -->
+  <div id="auth-page">
+    <div class="auth-container">
+      <div class="auth-header">
+        <div class="big-glyph"><span>🫁</span></div>
+        <h1>Lumen</h1>
+        <p>Your longevity & breathing intelligence</p>
+      </div>
+      <div class="auth-tabs">
+        <button class="auth-tab active" onclick="switchAuthTab('login')">Sign In</button>
+        <button class="auth-tab" onclick="switchAuthTab('register')">Create Account</button>
+      </div>
+      <div class="auth-body">
+        <div id="auth-error" class="auth-error"></div>
+        <form class="auth-form active" id="login-form" onsubmit="handleLogin(event)">
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input type="email" class="form-input" id="login-email" placeholder="you@example.com" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <input type="password" class="form-input" id="login-password" placeholder="••••••••" required />
+          </div>
+          <button type="submit" class="btn-primary" id="login-btn">Sign In</button>
+        </form>
+        <form class="auth-form" id="register-form" onsubmit="handleRegister(event)">
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input type="text" class="form-input" id="reg-name" placeholder="Jane Doe" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input type="email" class="form-input" id="reg-email" placeholder="you@example.com" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password <span style="color:var(--ink-mute);font-weight:400">(min 6 characters)</span></label>
+            <input type="password" class="form-input" id="reg-password" placeholder="••••••••" required minlength="6" />
+          </div>
+          <button type="submit" class="btn-primary" id="reg-btn">Create Account</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN APP -->
+  <div id="app" style="display:none">
+    <nav>
+      <a class="nav-logo" href="#">
+        <div class="glyph"><span>🫁</span></div>
+        <div>
+          Lumen
+          <small>Longevity AI</small>
+        </div>
+      </a>
+      <div class="nav-tabs">
+        <button class="nav-tab active" data-page="dashboard" onclick="showPage('dashboard')">Hub</button>
+        <button class="nav-tab" data-page="predict" onclick="showPage('predict')">Predict</button>
+        <button class="nav-tab" data-page="triggers" onclick="showPage('triggers')">Triggers</button>
+        <button class="nav-tab" data-page="seasonal" onclick="showPage('seasonal')">Seasonal</button>
+        <button class="nav-tab" data-page="lungage" onclick="showPage('lungage')">LungAge</button>
+        <button class="nav-tab" data-page="longevity" onclick="showPage('longevity')">Longevity</button>
+        <button class="nav-tab" data-page="biometrics" onclick="showPage('biometrics')">Biometrics</button>
+        <button class="nav-tab" data-page="airquality" onclick="showPage('airquality')">Air</button>
+        <button class="nav-tab" data-page="emergency" onclick="showPage('emergency')">ER</button>
+        <button class="nav-tab" data-page="tips" onclick="showPage('tips')">Tips</button>
+        <button class="nav-tab" data-page="profile" onclick="showPage('profile')">Profile</button>
+      </div>
+      <div class="nav-user">
+        <div class="user-badge">
+          <div class="avatar" id="user-avatar">?</div>
+          <span id="user-name-nav">User</span>
+        </div>
+        <button class="btn-logout" onclick="logout()">Sign Out</button>
+      </div>
+    </nav>
+
+    <!-- =================== HUB / DASHBOARD =================== -->
+    <div class="page active" id="dashboard">
+      <!-- Inhaler geofence banner -->
+      <div class="geofence-banner" id="geofence-banner">
+        <div class="geo-ico">📍</div>
+        <div class="geo-text">
+          <h4 id="geo-title">Inhaler Geofence — Standby</h4>
+          <p id="geo-msg">Set your home zone so Lumen can remind you to bring your meds when you leave. In production: enables iOS Critical Alerts + Bluetooth inhaler-tag verification.</p>
+          <div class="home-zone-input">
+            <button class="btn-soft" onclick="setHomeZone()">📍 Set this as my home</button>
+            <button class="btn-soft" onclick="simulateLeavingHome()">🚪 Simulate leaving home</button>
+          </div>
+        </div>
+      </div>
+      <div class="hub-grid">
+        <div class="hero-card">
+          <div class="pill-row">
+            <span class="pill live"><span class="pulse-dot"></span> Live signal fusion</span>
+            <span class="pill ai">✨ Powered by Claude</span>
+          </div>
+          <h1 class="hub-greeting" id="greeting">Good day.</h1>
+          <p class="hub-sub">Your real-time asthma & longevity co-pilot. Fusing environmental signals, biometrics, and clinical AI to extend your healthy years — one breath at a time.</p>
+          <div class="hub-actions">
+            <button class="btn-soft primary" onclick="showPage('lungage')">🫁 Calculate LungAge</button>
+            <button class="btn-soft" onclick="showPage('longevity')">⏳ Longevity Impact</button>
+            <button class="btn-soft" onclick="showPage('biometrics')">📡 Live Biometrics</button>
+            <button class="btn-soft danger" onclick="openSOS()">🚨 SOS</button>
+          </div>
+        </div>
+
+        <div class="glass gauge-card">
+          <div style="display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:4px">
+            <span class="pulse-dot"></span>
+            <span style="font-size:0.78rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--ink-mute);font-weight:600">Risk Now</span>
+          </div>
+          <div class="gauge-wrap">
+            <svg class="gauge-ring" viewBox="0 0 200 200">
+              <circle class="gauge-track" cx="100" cy="100" r="84" />
+              <circle id="gauge-fill" class="gauge-fill" cx="100" cy="100" r="84"
+                stroke-dasharray="528"
+                stroke-dashoffset="528" />
+            </svg>
+            <div class="gauge-text">
+              <div class="gauge-num"><span id="risk-score">—</span><small>/100</small></div>
+              <div class="gauge-label" id="risk-label">Calculating</div>
+            </div>
+          </div>
+          <div class="gauge-status" id="risk-status">Connect biometrics to begin</div>
+          <div class="gauge-action" id="risk-action">Use the Biometrics tab to simulate an Apple Watch reading, then return here.</div>
+          <button class="btn-soft primary" style="margin-top:1rem;width:100%;justify-content:center" onclick="computeRiskNow()">🔄 Recompute Risk</button>
+        </div>
+      </div>
+
+      <div class="stat-grid">
+        <div class="glass stat-tile" onclick="showPage('lungage')">
+          <div class="stat-icon lavender">🫁</div>
+          <div class="stat-num" id="stat-lungage">—</div>
+          <div class="stat-label">Biological Lung Age</div>
+          <div class="stat-trend" id="stat-lungage-trend">Calculate to begin</div>
+        </div>
+        <div class="glass stat-tile" onclick="showPage('longevity')">
+          <div class="stat-icon cyan">⏳</div>
+          <div class="stat-num" id="stat-years"><small>—</small></div>
+          <div class="stat-label">Healthy Years Recoverable</div>
+          <div class="stat-trend" id="stat-years-trend">Personalized DALY model</div>
+        </div>
+        <div class="glass stat-tile" onclick="showPage('airquality')">
+          <div class="stat-icon mint">🌬️</div>
+          <div class="stat-num" id="stat-aqi"><small>—</small></div>
+          <div class="stat-label">Air Quality Index</div>
+          <div class="stat-trend" id="stat-aqi-trend">Tap to fetch</div>
+        </div>
+        <div class="glass stat-tile" onclick="showPage('biometrics')">
+          <div class="stat-icon pink">💗</div>
+          <div class="stat-num" id="stat-spo2"><small>—</small></div>
+          <div class="stat-label">SpO₂ from wearable</div>
+          <div class="stat-trend" id="stat-spo2-trend">Apple Watch / spirometer</div>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <div class="section-title">Today's signal <small>AI synthesis</small></div>
+      </div>
+      <div class="glass" style="padding:1.8rem;margin-bottom:1.5rem">
+        <div class="narrative-box" id="hub-narrative">
+          Hi 👋 — start by going to <b>Biometrics</b> to simulate a wearable reading, then <b>LungAge</b> to estimate your biological lung age, and <b>Longevity</b> to see how many healthy years are on the table. Each tab feeds back into your live risk score.
+        </div>
+      </div>
+    </div>
+
+    <!-- =================== ATTACK PREDICTOR =================== -->
+    <div class="page" id="predict">
+      <div class="page-title">Attack Predictor</div>
+      <div class="page-sub">Lumen forecasts an asthma exacerbation <b>1–7 days before it happens</b> by comparing your live signals against your personal 14-day baseline. The method is grounded in <b>5 published clinical studies</b> achieving AUC 0.78–0.93 in peer review.</div>
+
+      <div class="predict-hero" id="predict-hero">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:0.6rem;opacity:0.85">
+          <span class="pulse-dot"></span>
+          <span style="font-size:0.78rem;letter-spacing:0.18em;text-transform:uppercase;font-weight:700">Exacerbation forecast</span>
+        </div>
+        <div class="predict-prob"><span id="pred-prob">—</span><small>%</small></div>
+        <div class="predict-window" id="pred-window">Run a scenario to forecast</div>
+        <div class="predict-level" id="pred-level">Standby</div>
+        <div style="font-size:0.95rem;opacity:0.9;margin-top:0.8rem;max-width:680px;line-height:1.6" id="pred-action">Pick a scenario below to see the forecast engine in action. In production, this runs continuously on real wearable + environmental + symptom streams.</div>
+      </div>
+
+      <div class="section-head" style="margin-top:0">
+        <div class="section-title" style="font-size:1.3rem">Demo scenarios <small>simulate live data</small></div>
+      </div>
+      <div class="scenario-grid">
+        <div class="scenario-card" data-scen="baseline" onclick="runPrediction(this,'baseline')">
+          <div class="ico">😊</div>
+          <div class="nm">Healthy baseline</div>
+          <div class="sub">all signals normal</div>
+        </div>
+        <div class="scenario-card" data-scen="rising" onclick="runPrediction(this,'rising')">
+          <div class="ico">📈</div>
+          <div class="nm">Subtle rise</div>
+          <div class="sub">early warning</div>
+        </div>
+        <div class="scenario-card" data-scen="preflare" onclick="runPrediction(this,'preflare')">
+          <div class="ico">⚠️</div>
+          <div class="nm">Pre-flare (48h)</div>
+          <div class="sub">multi-signal drift</div>
+        </div>
+        <div class="scenario-card" data-scen="critical" onclick="runPrediction(this,'critical')">
+          <div class="ico">🚨</div>
+          <div class="nm">Imminent (24h)</div>
+          <div class="sub">severe deviation</div>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <div class="section-title" style="font-size:1.3rem">Signal deviations from your 14-day baseline</div>
+      </div>
+      <div class="signal-grid" id="signal-grid">
+        <div class="empty-msg" style="grid-column:1/-1"><div class="ico">📡</div><p>Run a scenario above to see signal analysis.</p></div>
+      </div>
+
+      <div class="glass" style="padding:1.8rem;margin-bottom:1.5rem" id="predict-narrative-wrap" hidden>
+        <div class="narrative-box" id="pred-narrative"></div>
+      </div>
+
+      <div class="citation-list">
+        <div style="font-size:0.74rem;font-weight:700;color:var(--indigo-deep);letter-spacing:0.12em;text-transform:uppercase">📚 Validated clinical research</div>
+        <ul id="citation-ul"></ul>
+        <div style="margin-top:8px;font-size:0.74rem;color:var(--ink-mute)">Lumen Tier 1 model = rule-based personal baseline deviation. Tier 2 (XGBoost on UK Biobank) and Tier 3 (LSTM on personal continuous data) are on the roadmap as user data accumulates.</div>
+      </div>
+    </div>
+
+    <!-- =================== MULTI-TRIGGER LIVE MONITOR =================== -->
+    <div class="page" id="triggers">
+      <div class="page-title">Live Trigger Monitor</div>
+      <div class="page-sub">Lumen fuses <b>10+ asthma trigger signals</b> in real time — air, pollen, cold air, barometric pressure, humidity, thunderstorm-asthma risk, wildfire smoke, respiratory virus waves, mold, heat stress — into a single composite score. Production version uses OpenWeather, NASA FIRMS, CDC FluView, and live wearable streams.</div>
+
+      <div class="glass" style="padding:1.8rem;margin-bottom:1.5rem">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:0.5rem">
+          <div>
+            <div style="font-size:0.78rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--ink-mute);font-weight:600">Composite trigger score</div>
+            <div style="font-family:'Space Grotesk',sans-serif;font-size:3rem;font-weight:700;letter-spacing:-0.03em;color:var(--ink);margin-top:4px"><span id="trig-composite">—</span><small style="font-size:1.2rem;color:var(--ink-mute);font-weight:500"> / 100</small></div>
+            <div id="trig-level" style="font-size:0.95rem;font-weight:600;color:var(--ink-soft);margin-top:4px">Loading…</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end">
+            <button class="btn-soft primary" onclick="loadLiveTriggers()">🔄 Refresh signals</button>
+            <button class="btn-soft" onclick="testCriticalAlert()">🚨 Test critical alert</button>
+          </div>
+        </div>
+        <div style="margin-top:1rem;font-size:0.85rem;color:var(--ink-soft)">Demo any month →</div>
+        <div class="month-strip" id="month-strip" style="margin-top:8px"></div>
+      </div>
+
+      <div class="trigger-grid" id="trigger-grid">
+        <div class="loading-state" style="grid-column:1/-1"><div class="big-spinner"></div><p>Fetching live trigger signals…</p></div>
+      </div>
+    </div>
+
+    <!-- =================== SEASONAL CALENDAR =================== -->
+    <div class="page" id="seasonal">
+      <div class="page-title">Seasonal Asthma Calendar</div>
+      <div class="page-sub">Asthma is profoundly seasonal — and your <b>personal</b> seasonal pattern emerges from your data. Lumen sends a pre-warning <b>14 days before</b> your historically high-risk windows so you can pre-medicate, refill, and prep.</div>
+
+      <div class="prewarn-card" id="prewarn-card">
+        <div class="lbl">⏰ Pre-warning Engine</div>
+        <p id="prewarn-text">Loading your seasonal trigger forecast…</p>
+      </div>
+
+      <div class="calendar-strip" id="calendar-strip"></div>
+
+      <div class="glass season-detail" id="season-detail">
+        <div class="empty-msg"><div class="ico">📅</div><p>Tap any month above to see its trigger profile.</p></div>
+      </div>
+
+      <div class="glass" style="padding:1.8rem">
+        <h3 style="font-family:'DM Serif Display',serif;font-size:1.3rem;color:var(--ink);margin-bottom:0.8rem">Why this matters</h3>
+        <p style="font-size:0.92rem;color:var(--ink-soft);line-height:1.6">Tree pollen (Mar-Apr), grass (May-Jun), ozone (Jul-Aug), ragweed (Sep-Oct), cold air & respiratory viruses (Nov-Feb) — each has predictable timing. After ~365 days of personal data, Lumen learns <b>your</b> trigger calendar specifically, and pre-medicate-reminds you exactly when needed. This alone has been shown to prevent ~30% of seasonal exacerbations in clinical research.</p>
+      </div>
+    </div>
+
+    <!-- =================== LUNGAGE =================== -->
+    <div class="page" id="lungage">
+      <div class="page-title">LungAge</div>
+      <div class="page-sub">Your biological lung age calculated from spirometry data using the <b>Hankinson NHANES III reference equations</b> — the clinical gold standard — and narrated by Claude.</div>
+
+      <div class="lungage-layout">
+        <div class="glass input-card">
+          <h3 style="font-family:'DM Serif Display',serif;font-size:1.3rem;margin-bottom:1.2rem;color:var(--ink)">Patient profile</h3>
+
+          <div class="input-row">
+            <label>Chronological age <span class="val" id="la-age-val">35</span></label>
+            <input type="range" class="slider" id="la-age" min="18" max="90" value="35" oninput="document.getElementById('la-age-val').textContent=this.value">
+          </div>
+          <div class="input-row">
+            <label>Sex</label>
+            <div class="toggle-row">
+              <div class="toggle-pill active" data-sex="M" onclick="pickToggle(this,'sex')">♂ Male</div>
+              <div class="toggle-pill" data-sex="F" onclick="pickToggle(this,'sex')">♀ Female</div>
+            </div>
+          </div>
+          <div class="input-row">
+            <label>Height <span class="val"><span id="la-h-val">170</span> cm</span></label>
+            <input type="range" class="slider" id="la-height" min="140" max="210" value="170" oninput="document.getElementById('la-h-val').textContent=this.value">
+          </div>
+          <div class="input-row">
+            <label>Ethnicity (for reference equation)</label>
+            <select class="input-select" id="la-eth">
+              <option value="caucasian">Caucasian</option>
+              <option value="african_american">African American</option>
+              <option value="mexican_american">Mexican American</option>
+            </select>
+          </div>
+
+          <div class="input-grid">
+            <div class="input-row">
+              <label>FEV₁ <span class="val"><span id="la-fev1-val">3.2</span> L</span></label>
+              <input type="range" class="slider" id="la-fev1" min="0.5" max="6" step="0.05" value="3.2" oninput="document.getElementById('la-fev1-val').textContent=parseFloat(this.value).toFixed(2)">
+            </div>
+            <div class="input-row">
+              <label>FVC <span class="val"><span id="la-fvc-val">4.0</span> L</span></label>
+              <input type="range" class="slider" id="la-fvc" min="0.5" max="7" step="0.05" value="4.0" oninput="document.getElementById('la-fvc-val').textContent=parseFloat(this.value).toFixed(2)">
+            </div>
+          </div>
+
+          <div class="input-row">
+            <label>Smoking status</label>
+            <div class="toggle-row">
+              <div class="toggle-pill active" data-smoke="never" onclick="pickToggle(this,'smoke')">Never</div>
+              <div class="toggle-pill" data-smoke="former" onclick="pickToggle(this,'smoke')">Former</div>
+              <div class="toggle-pill" data-smoke="current" onclick="pickToggle(this,'smoke')">Current</div>
+            </div>
+          </div>
+          <div class="input-row">
+            <label>Pack-years <span class="val" id="la-py-val">0</span></label>
+            <input type="range" class="slider" id="la-py" min="0" max="60" value="0" oninput="document.getElementById('la-py-val').textContent=this.value">
+          </div>
+
+          <button class="btn-calc" onclick="calcLungAge()" id="la-btn">✨ Calculate Lung Age</button>
+        </div>
+
+        <div class="glass result-card" id="la-result">
+          <div class="empty-msg">
+            <div class="ico">🫁</div>
+            <p>Adjust the inputs and press <b>Calculate Lung Age</b> to estimate your biological lung age.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================== LONGEVITY IMPACT =================== -->
+    <div class="page" id="longevity">
+      <div class="page-title">Longevity Impact</div>
+      <div class="page-sub">Personal DALY-based calculator powered by <b>Global Burden of Disease 2019</b> disability weights and the <b>Global Asthma Report 2022</b>. See how many healthy years are on the table — and what you can recover.</div>
+
+      <div class="lungage-layout">
+        <div class="glass input-card">
+          <h3 style="font-family:'DM Serif Display',serif;font-size:1.3rem;margin-bottom:1.2rem;color:var(--ink)">Your lifestyle profile</h3>
+
+          <div class="input-row">
+            <label>Age <span class="val" id="lo-age-val">35</span></label>
+            <input type="range" class="slider" id="lo-age" min="18" max="80" value="35" oninput="document.getElementById('lo-age-val').textContent=this.value">
+          </div>
+          <div class="input-row">
+            <label>Life expectancy assumption <span class="val" id="lo-le-val">79</span></label>
+            <input type="range" class="slider" id="lo-le" min="60" max="100" value="79" oninput="document.getElementById('lo-le-val').textContent=this.value">
+          </div>
+
+          <div class="input-row">
+            <label>Asthma control level</label>
+            <div class="toggle-row">
+              <div class="toggle-pill active" data-control="well" onclick="pickToggle(this,'control')">Well</div>
+              <div class="toggle-pill" data-control="partial" onclick="pickToggle(this,'control')">Partial</div>
+              <div class="toggle-pill" data-control="uncontrolled" onclick="pickToggle(this,'control')">Uncontrolled</div>
+            </div>
+          </div>
+          <div class="input-row">
+            <label>Severity</label>
+            <div class="toggle-row">
+              <div class="toggle-pill active" data-sev="mild" onclick="pickToggle(this,'sev')">Mild</div>
+              <div class="toggle-pill" data-sev="moderate" onclick="pickToggle(this,'sev')">Moderate</div>
+              <div class="toggle-pill" data-sev="severe" onclick="pickToggle(this,'sev')">Severe</div>
+            </div>
+          </div>
+          <div class="input-row">
+            <label>Smoking</label>
+            <div class="toggle-row">
+              <div class="toggle-pill active" data-smoker="never" onclick="pickToggle(this,'smoker')">Never</div>
+              <div class="toggle-pill" data-smoker="former" onclick="pickToggle(this,'smoker')">Former</div>
+              <div class="toggle-pill" data-smoker="current" onclick="pickToggle(this,'smoker')">Current</div>
+            </div>
+          </div>
+          <div class="input-row">
+            <label>Average AQI exposure <span class="val" id="lo-aqi-val">60</span></label>
+            <input type="range" class="slider" id="lo-aqi" min="10" max="250" value="60" oninput="document.getElementById('lo-aqi-val').textContent=this.value">
+          </div>
+          <div class="input-row">
+            <label>Medication adherence <span class="val"><span id="lo-adh-val">75</span>%</span></label>
+            <input type="range" class="slider" id="lo-adh" min="0" max="100" value="75" oninput="document.getElementById('lo-adh-val').textContent=this.value">
+          </div>
+          <div class="input-row">
+            <label>Exercise <span class="val"><span id="lo-ex-val">120</span> min/week</span></label>
+            <input type="range" class="slider" id="lo-ex" min="0" max="500" step="15" value="120" oninput="document.getElementById('lo-ex-val').textContent=this.value">
+          </div>
+
+          <button class="btn-calc" onclick="calcLongevity()" id="lo-btn">⏳ Calculate Longevity Impact</button>
+        </div>
+
+        <div class="glass result-card" id="lo-result">
+          <div class="empty-msg">
+            <div class="ico">⏳</div>
+            <p>Adjust your lifestyle profile and press <b>Calculate Longevity Impact</b> to see your personal healthy-years math.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================== BIOMETRICS =================== -->
+    <div class="page" id="biometrics">
+      <div class="page-title">Biometrics</div>
+      <div class="page-sub">Live readings from a <b>simulated Apple Watch / Bluetooth spirometer</b>. Production: this connects via HealthKit (iOS) or Web Bluetooth to MIR Spirobank, Wellue, Propeller Health, etc. — the schema is identical.</div>
+
+      <div class="bio-layout">
+        <div class="watch-card">
+          <div class="watch-head">
+            <div>
+              <div class="label">Apple Watch · HealthKit</div>
+              <div class="title" id="bio-scenario-title">Healthy baseline</div>
+            </div>
+            <div class="watch-status"><span class="pulse-dot"></span> Streaming</div>
+          </div>
+
+          <div class="vitals-grid">
+            <div class="vital">
+              <div class="vlbl">SpO₂</div>
+              <div class="vnum"><span id="vSpo2">—</span><small>%</small></div>
+              <div class="vsub" id="vSpo2sub">Blood oxygen</div>
+            </div>
+            <div class="vital">
+              <div class="vlbl">Heart rate</div>
+              <div class="vnum"><span id="vHr">—</span><small>bpm</small></div>
+              <div class="vsub" id="vHrsub">Resting</div>
+            </div>
+            <div class="vital">
+              <div class="vlbl">Peak flow</div>
+              <div class="vnum"><span id="vPf">—</span><small>L/min</small></div>
+              <div class="vsub" id="vPfsub">Spirometer</div>
+            </div>
+            <div class="vital">
+              <div class="vlbl">Resp rate</div>
+              <div class="vnum"><span id="vRr">—</span><small>/min</small></div>
+              <div class="vsub" id="vRrsub">Breaths</div>
+            </div>
+          </div>
+
+          <div class="scenarios">
+            <div class="scenario-pill active" data-scen="healthy" onclick="loadBiometrics('healthy', this)">😊 Healthy</div>
+            <div class="scenario-pill" data-scen="exercise" onclick="loadBiometrics('exercise', this)">🏃 Exercise</div>
+            <div class="scenario-pill" data-scen="recovering" onclick="loadBiometrics('recovering', this)">😌 Recovering</div>
+            <div class="scenario-pill" data-scen="flare" onclick="loadBiometrics('flare', this)">⚠️ Asthma flare</div>
+          </div>
+        </div>
+
+        <div class="glass" style="padding:2rem">
+          <h3 style="font-family:'DM Serif Display',serif;font-size:1.3rem;margin-bottom:1rem;color:var(--ink)">7-day trend</h3>
+          <p style="font-size:0.86rem;color:var(--ink-soft);margin-bottom:1rem">Personal baseline emerges after ~30 days of wearable data. Tap a scenario on the left to project the trend.</p>
+          <div class="trend-canvas">
+            <svg id="trend-svg" viewBox="0 0 400 180" preserveAspectRatio="none" style="width:100%;height:100%"></svg>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-top:14px;font-size:0.78rem;color:var(--ink-mute)">
+            <span>Peak flow (L/min)</span>
+            <span><span style="color:var(--indigo)">▬</span> Peak flow &nbsp; <span style="color:#10b981">▬</span> SpO₂</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass" style="padding:1.8rem">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;margin-bottom:1rem">
+          <div>
+            <h3 style="font-family:'DM Serif Display',serif;font-size:1.3rem;color:var(--ink)">Push to Risk Now</h3>
+            <p style="font-size:0.88rem;color:var(--ink-soft);margin-top:4px">Combine these vitals with current AQI + pollen for a real-time AI-fused asthma risk score.</p>
+          </div>
+          <button class="btn-soft primary" onclick="computeRiskNow(true)">📡 Compute live risk now →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================== AIR & POLLEN =================== -->
+    <div class="page" id="airquality">
+      <div class="page-title">Air & Pollen</div>
+      <div class="page-sub">Real-time environmental triggers from Google Air Quality + Pollen APIs. These feed into your Risk Now gauge.</div>
+
+      <div class="search-row">
+        <input type="text" id="aqi-search" placeholder="Enter city, ZIP, or address…" class="search-input" onkeydown="if(event.key==='Enter') searchLocation('aqi')" />
+        <button class="btn-locate" onclick="searchLocation('aqi')">🔍 Search</button>
+        <button class="btn-refresh" onclick="loadAirQuality()">📍 My location</button>
+      </div>
+      <div id="aqi-content">
+        <div class="empty-state">
+          <span class="big-emoji">🌬️</span>
+          <p>Click <b>My location</b> to load real-time air quality.</p>
+        </div>
+      </div>
+
+      <div class="section-head" style="margin-top:2.5rem">
+        <div class="section-title">Pollen forecast <small>3 days</small></div>
+      </div>
+      <div class="search-row">
+        <input type="text" id="pollen-search" placeholder="Enter city, ZIP, or address…" class="search-input" onkeydown="if(event.key==='Enter') searchLocation('pollen')" />
+        <button class="btn-locate" onclick="searchLocation('pollen')">🔍 Search</button>
+        <button class="btn-refresh" onclick="loadPollenData()">📍 My location</button>
+      </div>
+      <div id="pollen-content">
+        <div class="empty-state">
+          <span class="big-emoji">🌿</span>
+          <p>Click <b>My location</b> to load the 3-day pollen forecast.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================== EMERGENCY =================== -->
+    <div class="page" id="emergency">
+      <div class="page-title">Emergency Rooms</div>
+      <div class="page-sub">The closest ER, hospital, or pharmacy when seconds count.</div>
+
+      <div class="glass location-bar">
+        <div style="font-size:2rem">📍</div>
+        <div class="location-info" style="flex:1">
+          <h3 id="location-title">Location not set</h3>
+          <p id="location-coords">Use the search or "My location" below</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;width:100%">
+          <input type="text" id="er-search" placeholder="Enter city, ZIP, or address…" class="search-input" onkeydown="if(event.key==='Enter') searchLocation('er')" />
+          <button class="btn-locate" onclick="searchLocation('er')">🔍 Search</button>
+          <button class="btn-refresh" onclick="loadNearbyRooms('er', null, null, null, true)">📍 My location</button>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn-locate" onclick="loadNearbyRooms('er')">🚨 ERs</button>
+          <button class="btn-locate" style="background:linear-gradient(135deg,#10b981,#047857)" onclick="loadNearbyRooms('hospital')">🏥 Hospitals</button>
+          <button class="btn-locate" style="background:linear-gradient(135deg,#ff6b8b,#be123c)" onclick="loadNearbyRooms('cvs')">💊 Pharmacies</button>
+        </div>
+      </div>
+
+      <div id="map" style="height:420px;border-radius:20px;margin-bottom:1.5rem;box-shadow:var(--shadow-soft);background:rgba(255,255,255,0.4)"></div>
+      <div class="er-grid" id="er-grid">
+        <div class="empty-state"><span class="big-emoji">🏥</span><p>Click "My location" to find emergency rooms near you.</p></div>
+      </div>
+    </div>
+
+    <!-- =================== TIPS =================== -->
+    <div class="page" id="tips">
+      <div class="page-title">Tips & guidance</div>
+      <div class="page-sub">Evidence-based asthma management.</div>
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="filterTips('all',this)">All</button>
+        <button class="filter-btn" onclick="filterTips('emergency',this)">🚨 Emergency</button>
+        <button class="filter-btn" onclick="filterTips('prevention',this)">🛡️ Prevention</button>
+        <button class="filter-btn" onclick="filterTips('medication',this)">💊 Medication</button>
+        <button class="filter-btn" onclick="filterTips('lifestyle',this)">🏃 Lifestyle</button>
+        <button class="filter-btn" onclick="filterTips('monitoring',this)">📊 Monitoring</button>
+        <button class="filter-btn" onclick="filterTips('environment',this)">🏠 Environment</button>
+      </div>
+      <div class="tips-grid" id="tips-grid">
+        <div class="loading-state"><div class="big-spinner"></div><p>Loading tips…</p></div>
+      </div>
+    </div>
+
+    <!-- =================== PROFILE =================== -->
+    <div class="page" id="profile">
+      <div class="page-title">My profile</div>
+      <div class="page-sub">Account & data.</div>
+      <div class="glass profile-card">
+        <div class="profile-avatar" id="profile-avatar">?</div>
+        <div class="profile-name" id="profile-name">Loading…</div>
+        <div class="profile-email" id="profile-email">…</div>
+        <div class="profile-meta">
+          <div class="meta-item"><label>Member since</label><p id="profile-joined">—</p></div>
+          <div class="meta-item"><label>Account ID</label><p id="profile-id">—</p></div>
+        </div>
+        <div style="margin-top:1.5rem">
+          <button onclick="logout()" style="padding:11px 22px;background:var(--pink-soft);color:#9f1239;border:none;border-radius:12px;cursor:pointer;font-weight:600;font-size:0.9rem">Sign out</button>
+        </div>
+      </div>
+
+      <!-- SMS / Non-Internet Mode -->
+      <div class="glass" style="padding:2rem;max-width:720px;margin:2rem auto 0">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:0.5rem">
+          <span style="font-size:1.6rem">📱</span>
+          <h3 style="font-family:'DM Serif Display',serif;font-size:1.4rem;color:var(--ink)">SMS Mode <small style="font-size:0.7rem;background:linear-gradient(135deg,var(--lavender-soft),var(--cyan-soft));color:var(--indigo-deep);padding:4px 10px;border-radius:100px;letter-spacing:0.08em;text-transform:uppercase;font-weight:600;margin-left:8px">Non-internet</small></h3>
+        </div>
+        <p style="color:var(--ink-soft);font-size:0.92rem;line-height:1.6;margin-bottom:1rem">2.6 billion people worldwide still don't have internet — and a disproportionate share live in areas with the worst air quality. SMS Mode delivers Lumen's daily forecast and medication reminders to <b>any cellular phone</b>, no app required. Sent via Twilio (~$0.0075/message, ~$8/year per user).</p>
+
+        <div class="input-row">
+          <label>Phone number (preview)</label>
+          <input type="text" class="form-input" id="sms-phone" placeholder="+1 555-555-5555" />
+        </div>
+
+        <button class="btn-calc" onclick="previewSMS()" style="margin-bottom:1rem">📲 Preview daily SMS schedule</button>
+
+        <div class="phone-mock" id="sms-mock" style="display:none">
+          <div class="phone-header" id="sms-mock-phone">+1 555-555-5555</div>
+          <div id="sms-mock-body"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CRITICAL ALERT OVERLAY -->
+  <div class="critical-overlay" id="critical-overlay">
+    <div class="critical-card">
+      <div class="bypass-tag">🔔 BYPASSES SILENT & DO-NOT-DISTURB</div>
+      <div class="critical-ico">⚠️</div>
+      <h2 id="critical-title">Critical Asthma Alert</h2>
+      <p id="critical-msg">Your readings indicate a high-risk respiratory state. Take action immediately.</p>
+      <div class="critical-actions">
+        <button class="critical-btn danger" onclick="closeCritical(); openSOS();">🚨 Open Emergency Protocol</button>
+        <button class="critical-btn warn" onclick="closeCritical()">💊 I took my inhaler</button>
+        <button class="critical-btn calm" onclick="closeCritical()">Dismiss</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SOS MODAL -->
+  <div class="modal-overlay" id="sos-modal">
+    <div class="modal">
+      <h2>🚨 Emergency Protocol</h2>
+      <div id="voice-companion">
+        <div id="voice-status">AI Voice Assistant</div>
+        <div id="voice-anim" onclick="toggleVoiceAssistant()">🎤</div>
+        <div id="voice-text">Tap to talk to your emergency AI guide</div>
+      </div>
+      <ul class="modal-steps">
+        <li><div class="step-num">1</div>Sit upright — do NOT lie down. Stay calm.</li>
+        <li><div class="step-num">2</div>4 puffs of reliever inhaler (1 puff at a time, 4 breaths each).</li>
+        <li><div class="step-num">3</div>Wait 4 minutes. No improvement → 4 more puffs.</li>
+        <li><div class="step-num">4</div>Still no improvement after 4 more minutes → call 911.</li>
+        <li><div class="step-num">5</div>Continue 4 puffs every 4 minutes until help arrives.</li>
+      </ul>
+      <a href="tel:911" class="btn-call-911">📞 Call 911 Now</a>
+      <button class="btn-close-modal" onclick="closeSOS()">Close</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="/live_companion.js"></script>
+
+  <script>
+    const API = '';
+    let currentUser = null;
+    let allTips = [];
+    let googleMap = null;
+    let markers = [];
+    let currentAQIData = { city: '', aqi_raw: 0, aqi_label: '', dominant_pollutant: '' };
+    let currentPollenData = { level: 'low' };
+    let currentBiometrics = { spo2: 0, heart_rate: 0, peak_flow: 0, resp_rate: 0, peak_flow_best: 460 };
+    let lastLungAge = null;
+    let lastLongevity = null;
+    let toggleState = { sex: 'M', smoke: 'never', control: 'well', sev: 'mild', smoker: 'never' };
+
+    const getToken = () => localStorage.getItem('jwt_token');
+    const setToken = t => localStorage.setItem('jwt_token', t);
+    const clearToken = () => localStorage.removeItem('jwt_token');
+
+    async function apiFetch(path, opts = {}) {
+      const token = getToken();
+      const headers = { 'Content-Type': 'application/json', ...(opts.headers || {}) };
+      if (token) headers['Authorization'] = `Bearer ${token}`;
+      const res = await fetch(API + path, { ...opts, headers });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Request failed');
+      return data;
+    }
+
+    // ============== AUTH ==============
+    function switchAuthTab(tab) {
+      document.querySelectorAll('.auth-tab').forEach((t, i) => {
+        t.classList.toggle('active', (i === 0 && tab === 'login') || (i === 1 && tab === 'register'));
+      });
+      document.getElementById('login-form').classList.toggle('active', tab === 'login');
+      document.getElementById('register-form').classList.toggle('active', tab === 'register');
+      document.getElementById('auth-error').style.display = 'none';
+    }
+    function showAuthError(msg) { const el = document.getElementById('auth-error'); el.textContent = msg; el.style.display = 'block'; }
+    async function handleLogin(e) {
+      e.preventDefault();
+      const btn = document.getElementById('login-btn');
+      btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>';
+      try {
+        const data = await apiFetch('/auth/login', {
+          method: 'POST',
+          body: JSON.stringify({ email: document.getElementById('login-email').value, password: document.getElementById('login-password').value })
+        });
+        setToken(data.token); currentUser = data.user;
+        try { currentUser = await apiFetch('/auth/me'); } catch { }
+        enterApp();
+      } catch (err) { showAuthError(err.message); }
+      finally { btn.disabled = false; btn.textContent = 'Sign In'; }
+    }
+    async function handleRegister(e) {
+      e.preventDefault();
+      const btn = document.getElementById('reg-btn');
+      btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>';
+      try {
+        const data = await apiFetch('/auth/register', {
+          method: 'POST',
+          body: JSON.stringify({ name: document.getElementById('reg-name').value, email: document.getElementById('reg-email').value, password: document.getElementById('reg-password').value })
+        });
+        setToken(data.token); currentUser = data.user;
+        try { currentUser = await apiFetch('/auth/me'); } catch { }
+        enterApp(); showToast('Welcome to Lumen 🌟', 'success');
+      } catch (err) { showAuthError(err.message); }
+      finally { btn.disabled = false; btn.textContent = 'Create Account'; }
+    }
+    async function checkAuth() {
+      const token = getToken();
+      if (!token) { showAuthPage(); return; }
+      try { currentUser = await apiFetch('/auth/me'); enterApp(); }
+      catch { clearToken(); showAuthPage(); }
+    }
+    function showAuthPage() {
+      document.getElementById('auth-page').style.display = 'flex';
+      document.getElementById('app').style.display = 'none';
+    }
+    function enterApp() {
+      document.getElementById('auth-page').style.display = 'none';
+      document.getElementById('app').style.display = 'block';
+      updateUserUI();
+      loadTips();
+      loadBiometrics('healthy'); // preload watch
+      const hour = new Date().getHours();
+      const greet = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
+      document.getElementById('greeting').textContent = `${greet}, ${(currentUser.name || '').split(' ')[0] || 'friend'}.`;
+    }
+    function logout() {
+      clearToken(); currentUser = null; googleMap = null; markers = [];
+      showAuthPage(); showToast('Signed out');
+    }
+    function updateUserUI() {
+      if (!currentUser) return;
+      const initial = (currentUser.name || 'U').charAt(0).toUpperCase();
+      document.getElementById('user-avatar').textContent = initial;
+      document.getElementById('user-name-nav').textContent = (currentUser.name || 'User').split(' ')[0];
+      document.getElementById('profile-avatar').textContent = initial;
+      document.getElementById('profile-name').textContent = currentUser.name || 'User';
+      document.getElementById('profile-email').textContent = currentUser.email || '';
+      document.getElementById('profile-id').textContent = '#' + (currentUser.id || '—');
+      document.getElementById('profile-joined').textContent = currentUser.created_at ? new Date(currentUser.created_at).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) : 'N/A';
+    }
+
+    // ============== PAGES ==============
+    function showPage(name) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+      const pg = document.getElementById(name);
+      if (pg) pg.classList.add('active');
+      document.querySelectorAll(`.nav-tab[data-page="${name}"]`).forEach(t => t.classList.add('active'));
+    }
+
+    // ============== TOGGLES ==============
+    function pickToggle(el, group) {
+      const parent = el.parentElement;
+      parent.querySelectorAll('.toggle-pill').forEach(p => p.classList.remove('active'));
+      el.classList.add('active');
+      const dataAttr = el.dataset[group];
+      toggleState[group] = dataAttr;
+    }
+
+    // ============== LUNGAGE ==============
+    async function calcLungAge() {
+      const btn = document.getElementById('la-btn');
+      btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Calculating…';
+      const result = document.getElementById('la-result');
+      result.innerHTML = '<div class="loading-state"><div class="big-spinner"></div><p>Hankinson equations + Claude clinical reasoning…</p></div>';
+
+      try {
+        const body = {
+          age: parseFloat(document.getElementById('la-age').value),
+          sex: toggleState.sex,
+          height_cm: parseFloat(document.getElementById('la-height').value),
+          ethnicity: document.getElementById('la-eth').value,
+          fev1: parseFloat(document.getElementById('la-fev1').value),
+          fvc: parseFloat(document.getElementById('la-fvc').value),
+          smoker_status: toggleState.smoke,
+          pack_years: parseFloat(document.getElementById('la-py').value)
+        };
+        const d = await apiFetch('/api/lungage/calculate', { method: 'POST', body: JSON.stringify(body) });
+        lastLungAge = d;
+        renderLungAge(d);
+        // dashboard stats
+        document.getElementById('stat-lungage').innerHTML = `${d.lung_age.toFixed(1)} <small>yrs</small>`;
+        const trendEl = document.getElementById('stat-lungage-trend');
+        trendEl.textContent = `${d.delta_years >= 0 ? '+' : ''}${d.delta_years.toFixed(1)} vs chronological`;
+        trendEl.className = 'stat-trend ' + (d.delta_years > 1 ? 'down' : d.delta_years < -1 ? 'up' : '');
+      } catch (err) {
+        result.innerHTML = `<div class="empty-msg"><div class="ico">⚠️</div><p>${err.message}</p></div>`;
+      } finally {
+        btn.disabled = false; btn.innerHTML = '✨ Calculate Lung Age';
+      }
+    }
+
+    function renderLungAge(d) {
+      const deltaClass = d.delta_years > 1 ? 'bad' : d.delta_years < -1 ? 'good' : '';
+      const deltaIco = d.delta_years > 1 ? '↑' : d.delta_years < -1 ? '↓' : '≈';
+      const goldClass = d.gold_stage.startsWith('Normal') ? 'normal' : '';
+      document.getElementById('la-result').innerHTML = `
+        <div style="font-family:'DM Serif Display',serif;font-size:1.5rem;color:var(--ink);margin-bottom:0.5rem">Your biological lung age</div>
+        <div style="font-size:0.86rem;color:var(--ink-soft);margin-bottom:1rem">Computed via Hankinson NHANES III reference equations</div>
+
+        <div class="age-display">
+          <div class="age-block">
+            <div class="lbl">Chronological</div>
+            <div class="num chrono">${d.chronological_age.toFixed(0)}</div>
+            <div style="font-size:0.78rem;color:var(--ink-mute)">years old</div>
+          </div>
+          <div class="age-divider"></div>
+          <div class="age-block">
+            <div class="lbl">Biological lung</div>
+            <div class="num lung">${d.lung_age.toFixed(1)}</div>
+            <div class="age-delta ${deltaClass}">${deltaIco} ${Math.abs(d.delta_years).toFixed(1)} years</div>
+          </div>
+        </div>
+
+        <div class="metrics-row">
+          <div class="metric-mini">
+            <div class="lbl">FEV₁</div>
+            <div class="val">${d.fev1_measured.toFixed(2)}</div>
+            <div class="sub">${d.fev1_pct_pred.toFixed(0)}% predicted</div>
+          </div>
+          <div class="metric-mini">
+            <div class="lbl">FVC</div>
+            <div class="val">${d.fvc_measured.toFixed(2)}</div>
+            <div class="sub">pred ${d.fvc_predicted.toFixed(2)}L</div>
+          </div>
+          <div class="metric-mini">
+            <div class="lbl">FEV₁/FVC</div>
+            <div class="val">${d.fev1_fvc_ratio.toFixed(2)}</div>
+            <div class="sub">${d.fev1_fvc_ratio < 0.7 ? 'Obstructed' : 'Normal'}</div>
+          </div>
+        </div>
+
+        <div style="margin-bottom:1rem"><span class="gold-tag ${goldClass}">${d.gold_stage}</span></div>
+
+        <div class="narrative-box">${d.narrative}</div>
+      `;
+    }
+
+    // ============== LONGEVITY ==============
+    async function calcLongevity() {
+      const btn = document.getElementById('lo-btn');
+      btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Calculating…';
+      const result = document.getElementById('lo-result');
+      result.innerHTML = '<div class="loading-state"><div class="big-spinner"></div><p>GBD weights + Claude longevity reasoning…</p></div>';
+
+      try {
+        const body = {
+          age: parseFloat(document.getElementById('lo-age').value),
+          life_expectancy: parseFloat(document.getElementById('lo-le').value),
+          control_level: toggleState.control,
+          severity: toggleState.sev,
+          smoker_status: toggleState.smoker,
+          avg_aqi_exposure: parseFloat(document.getElementById('lo-aqi').value),
+          medication_adherence: parseFloat(document.getElementById('lo-adh').value) / 100,
+          exercise_mins_week: parseFloat(document.getElementById('lo-ex').value)
+        };
+        const d = await apiFetch('/api/longevity/calculate', { method: 'POST', body: JSON.stringify(body) });
+        lastLongevity = d;
+        renderLongevity(d);
+        document.getElementById('stat-years').innerHTML = `${d.years_recoverable.toFixed(1)} <small>yrs</small>`;
+        document.getElementById('stat-years-trend').textContent = `${d.pct_recoverable.toFixed(0)}% of loss is recoverable`;
+      } catch (err) {
+        result.innerHTML = `<div class="empty-msg"><div class="ico">⚠️</div><p>${err.message}</p></div>`;
+      } finally {
+        btn.disabled = false; btn.innerHTML = '⏳ Calculate Longevity Impact';
+      }
+    }
+
+    function renderLongevity(d) {
+      const recovBarPct = Math.min(d.pct_recoverable, 100);
+      document.getElementById('lo-result').innerHTML = `
+        <div style="font-family:'DM Serif Display',serif;font-size:1.5rem;color:var(--ink);margin-bottom:0.5rem">Healthy years on the table</div>
+        <div style="font-size:0.86rem;color:var(--ink-soft);margin-bottom:1rem">From Global Burden of Disease 2019 disability weights</div>
+
+        <div class="longevity-display">
+          <div class="impact-block lost">
+            <div class="num">${d.years_lost.toFixed(1)}</div>
+            <div class="lbl">Years at risk</div>
+            <div class="sub">over ${d.remaining_years.toFixed(0)} remaining</div>
+          </div>
+          <div class="impact-block recov">
+            <div class="num">${d.years_recoverable.toFixed(1)}</div>
+            <div class="lbl">Years recoverable</div>
+            <div class="sub">with optimal control</div>
+          </div>
+          <div class="impact-block pct">
+            <div class="num">${d.pct_recoverable.toFixed(0)}%</div>
+            <div class="lbl">Recoverable share</div>
+            <div class="sub">of total burden</div>
+          </div>
+        </div>
+
+        <div class="bar-row">
+          <div class="bar-bg"><div class="bar-fill" style="width:${recovBarPct}%"></div></div>
+          <div class="bar-legend"><span>0% recoverable</span><span style="color:var(--indigo-deep);font-weight:600">${d.pct_recoverable.toFixed(0)}%</span><span>100%</span></div>
+        </div>
+
+        <div class="narrative-box" style="margin-top:1.5rem">${d.narrative}</div>
+      `;
+    }
+
+    // ============== BIOMETRICS ==============
+    async function loadBiometrics(scenario, el) {
+      if (el) {
+        document.querySelectorAll('.scenario-pill').forEach(p => p.classList.remove('active'));
+        el.classList.add('active');
+      }
+      try {
+        const d = await apiFetch(`/api/biometrics/simulate?scenario=${scenario}`);
+        const r = d.current;
+        currentBiometrics = {
+          spo2: r.spo2, heart_rate: r.heart_rate, peak_flow: r.peak_flow,
+          resp_rate: r.resp_rate, peak_flow_best: 480
+        };
+        document.getElementById('vSpo2').textContent = r.spo2.toFixed(1);
+        document.getElementById('vHr').textContent = r.heart_rate.toFixed(0);
+        document.getElementById('vPf').textContent = r.peak_flow.toFixed(0);
+        document.getElementById('vRr').textContent = r.resp_rate.toFixed(0);
+        document.getElementById('vSpo2sub').textContent = r.spo2 < 95 ? '⚠ below target' : 'within normal range';
+        document.getElementById('vHrsub').textContent = r.heart_rate > 100 ? 'elevated' : r.heart_rate > 80 ? 'mild elevation' : 'resting baseline';
+        document.getElementById('vPfsub').textContent = r.peak_flow < 300 ? '⚠ below personal best' : `${((r.peak_flow / 480) * 100).toFixed(0)}% of best`;
+        document.getElementById('vRrsub').textContent = r.resp_rate > 22 ? 'tachypnea' : 'normal';
+        const titles = { healthy: 'Healthy baseline', flare: 'Asthma flare detected', recovering: 'Recovering', exercise: 'Active session' };
+        document.getElementById('bio-scenario-title').textContent = titles[scenario] || scenario;
+
+        // dashboard
+        document.getElementById('stat-spo2').innerHTML = `${r.spo2.toFixed(1)}<small>%</small>`;
+        document.getElementById('stat-spo2-trend').textContent = `HR ${r.heart_rate.toFixed(0)} · PF ${r.peak_flow.toFixed(0)}`;
+
+        drawTrend(d.trend || []);
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    function drawTrend(trend) {
+      const svg = document.getElementById('trend-svg');
+      if (!svg || trend.length === 0) return;
+      const w = 400, h = 180, pad = 20;
+      const pfMin = Math.min(...trend.map(t => t.peak_flow)) - 20;
+      const pfMax = Math.max(...trend.map(t => t.peak_flow)) + 20;
+      const spo2Min = 88, spo2Max = 100;
+      const step = (w - 2 * pad) / Math.max(1, trend.length - 1);
+
+      const pfPts = trend.map((t, i) => {
+        const x = pad + step * i;
+        const y = h - pad - ((t.peak_flow - pfMin) / (pfMax - pfMin)) * (h - 2 * pad);
+        return `${x},${y}`;
+      }).join(' ');
+
+      const spo2Pts = trend.map((t, i) => {
+        const x = pad + step * i;
+        const y = h - pad - ((t.spo2 - spo2Min) / (spo2Max - spo2Min)) * (h - 2 * pad);
+        return `${x},${y}`;
+      }).join(' ');
+
+      // Build area underneath peak flow
+      const areaPts = `${pad},${h - pad} ${pfPts} ${w - pad},${h - pad}`;
+
+      svg.innerHTML = `
+        <defs>
+          <linearGradient id="areaG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#6b5dff" stop-opacity="0.4"/>
+            <stop offset="100%" stop-color="#6b5dff" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <polygon points="${areaPts}" fill="url(#areaG)"/>
+        <polyline points="${pfPts}" fill="none" stroke="#6b5dff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <polyline points="${spo2Pts}" fill="none" stroke="#10b981" stroke-width="2" stroke-dasharray="4 4" stroke-linecap="round"/>
+        ${trend.map((t, i) => {
+          const x = pad + step * i;
+          const y = h - pad - ((t.peak_flow - pfMin) / (pfMax - pfMin)) * (h - 2 * pad);
+          return `<circle cx="${x}" cy="${y}" r="3.5" fill="white" stroke="#6b5dff" stroke-width="2"/>`;
+        }).join('')}
+      `;
+    }
+
+    // ============== RISK NOW ==============
+    async function computeRiskNow(showSpinner) {
+      if (showSpinner) document.getElementById('risk-status').textContent = 'Fusing signals…';
+      try {
+        const body = {
+          aqi: currentAQIData.aqi_raw || 50,
+          dominant_pollutant: currentAQIData.dominant_pollutant || 'pm25',
+          pollen_level: currentPollenData.level || 'low',
+          spo2: currentBiometrics.spo2,
+          peak_flow: currentBiometrics.peak_flow,
+          peak_flow_best: currentBiometrics.peak_flow_best,
+          heart_rate: currentBiometrics.heart_rate,
+          resp_rate: currentBiometrics.resp_rate,
+          symptoms: '',
+          hours_since_meds: 4,
+          city: currentAQIData.city || 'Your Location'
+        };
+        const d = await apiFetch('/api/risk/now', { method: 'POST', body: JSON.stringify(body) });
+        renderRisk(d);
+        document.getElementById('hub-narrative').innerHTML = `<b>${d.level}</b> — ${d.narrative}`;
+        showPage('dashboard');
+      } catch (err) {
+        document.getElementById('risk-status').textContent = err.message;
+      }
+    }
+
+    function renderRisk(d) {
+      const circumference = 2 * Math.PI * 84; // 528.16
+      const offset = circumference - (d.risk_score / 100) * circumference;
+      document.getElementById('gauge-fill').setAttribute('stroke-dashoffset', offset);
+      document.getElementById('risk-score').textContent = Math.round(d.risk_score);
+      const labelShort = d.level.split('—')[0].trim();
+      document.getElementById('risk-label').textContent = labelShort;
+      document.getElementById('risk-status').textContent = d.level;
+      document.getElementById('risk-status').style.borderLeft = `3px solid ${d.color}`;
+      document.getElementById('risk-action').textContent = d.action;
+    }
+
+    // ============== AIR QUALITY ==============
+    async function loadAirQuality() {
+      const content = document.getElementById('aqi-content');
+      content.innerHTML = '<div class="loading-state"><div class="big-spinner"></div><p>Getting your location and air data…</p></div>';
+      if (!navigator.geolocation) {
+        content.innerHTML = '<div class="empty-state"><span class="big-emoji">📍</span><p>Geolocation not supported</p></div>';
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(async pos => {
+        fetchAirQuality(pos.coords.latitude, pos.coords.longitude, '');
+      }, () => {
+        content.innerHTML = '<div class="empty-state"><span class="big-emoji">📍</span><p>Location access denied.</p></div>';
+      }, { timeout: 10000 });
+    }
+    async function fetchAirQuality(lat, lon, name = '') {
+      const content = document.getElementById('aqi-content');
+      try {
+        const d = await apiFetch(`/air-quality?lat=${lat}&lon=${lon}`);
+        if (name) d.city = name;
+        renderAQI(d);
+        currentAQIData = { city: d.city, aqi_raw: d.aqi_raw, aqi_label: d.aqi_label, dominant_pollutant: d.dominant_pollutant };
+        document.getElementById('stat-aqi').innerHTML = `${d.aqi_raw} <small>AQI</small>`;
+        document.getElementById('stat-aqi-trend').textContent = `${d.aqi_label} · ${d.city || 'Your area'}`;
+      } catch (err) {
+        content.innerHTML = `<div class="empty-state"><span class="big-emoji">⚠️</span><p>${err.message}</p></div>`;
+      }
+    }
+    function renderAQI(d) {
+      const p = d.pollutants || {};
+      const triggers = d.triggers || [];
+      const aqiPercent = ((d.aqi - 1) / 4) * 100;
+      const gradients = {
+        1: 'linear-gradient(135deg,#10b981,#34d399)',
+        2: 'linear-gradient(135deg,#84cc16,#a3e635)',
+        3: 'linear-gradient(135deg,#f59e0b,#fbbf24)',
+        4: 'linear-gradient(135deg,#f97316,#fb923c)',
+        5: 'linear-gradient(135deg,#ef4444,#f87171)',
+      };
+      document.getElementById('aqi-content').innerHTML = `
+        <div class="aqi-hero" style="background:${gradients[d.aqi] || gradients[1]}">
+          <div style="font-size:1rem;opacity:0.9;margin-bottom:0.3rem">📍 ${d.city || 'Your Location'}</div>
+          <div class="aqi-score">${d.aqi_raw}<span style="font-size:1.4rem"> AQI</span></div>
+          <div class="aqi-label">${d.aqi_label} · ${d.category || ''}</div>
+          <div style="margin-top:0.6rem;opacity:0.92;max-width:600px;margin-left:auto;margin-right:auto">${d.asthma_risk}</div>
+          <div class="aqi-bar-wrap">
+            <div class="aqi-bar-label"><span>Good</span><span>Fair</span><span>Moderate</span><span>Poor</span><span>Very Poor</span></div>
+            <div class="aqi-bar"><div class="aqi-bar-indicator" style="left:${Math.min(Math.max(aqiPercent, 2), 98)}%"></div></div>
+          </div>
+        </div>
+        <div class="aqi-grid">
+          <div class="glass aqi-card">
+            <h3>🧪 Pollutants</h3>
+            <div class="pollutant-grid">
+              <div class="pollutant-item"><div class="p-name">PM2.5</div><div class="p-value">${p.pm25?.value ?? '—'}</div><div class="p-unit">${p.pm25?.unit || ''}</div></div>
+              <div class="pollutant-item"><div class="p-name">PM10</div><div class="p-value">${p.pm10?.value ?? '—'}</div><div class="p-unit">${p.pm10?.unit || ''}</div></div>
+              <div class="pollutant-item"><div class="p-name">Ozone</div><div class="p-value">${p.o3?.value ?? '—'}</div><div class="p-unit">${p.o3?.unit || ''}</div></div>
+              <div class="pollutant-item"><div class="p-name">NO₂</div><div class="p-value">${p.no2?.value ?? '—'}</div><div class="p-unit">${p.no2?.unit || ''}</div></div>
+              <div class="pollutant-item"><div class="p-name">SO₂</div><div class="p-value">${p.so2?.value ?? '—'}</div><div class="p-unit">${p.so2?.unit || ''}</div></div>
+              <div class="pollutant-item"><div class="p-name">CO</div><div class="p-value">${p.co?.value ?? '—'}</div><div class="p-unit">${p.co?.unit || ''}</div></div>
+            </div>
+          </div>
+          <div class="glass aqi-card">
+            <h3>⚠️ Triggers today</h3>
+            <div class="trigger-list">
+              ${triggers.length === 0 ? `<div class="trigger-item safe">✅ No significant asthma triggers detected</div>` : triggers.map(t => `<div class="trigger-item">⚠️ ${t}</div>`).join('')}
+            </div>
+          </div>
+          <div class="glass aqi-card">
+            <h3>🫁 Lung-disease guidance</h3>
+            <p style="font-size:0.9rem;color:var(--ink-soft);line-height:1.6">${d.lung_recommendation || 'No specific recommendation.'}</p>
+            ${d.dominant_pollutant ? `<div style="margin-top:1rem;padding:10px 14px;background:rgba(199,185,255,0.25);border-radius:10px;font-size:0.85rem"><b>Dominant pollutant:</b> ${d.dominant_pollutant.toUpperCase()}</div>` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    // ============== POLLEN ==============
+    async function loadPollenData() {
+      const content = document.getElementById('pollen-content');
+      content.innerHTML = '<div class="loading-state"><div class="big-spinner"></div><p>Getting pollen forecast…</p></div>';
+      if (!navigator.geolocation) return;
+      navigator.geolocation.getCurrentPosition(async pos => {
+        fetchPollenForecast(pos.coords.latitude, pos.coords.longitude, 'Your Location');
+      }, () => {
+        content.innerHTML = '<div class="empty-state"><span class="big-emoji">📍</span><p>Location denied.</p></div>';
+      }, { timeout: 10000 });
+    }
+    async function fetchPollenForecast(lat, lon, name = '') {
+      try {
+        const data = await apiFetch(`/pollen?lat=${lat}&lon=${lon}&days=3`);
+        data.locationName = name;
+        renderPollen(data);
+        // Track today's level for Risk Now
+        if (data.forecast && data.forecast[0]) {
+          const cat = (data.forecast[0].overall_category || '').toLowerCase();
+          currentPollenData.level = cat.includes('very_high') ? 'very_high' : cat.includes('high') ? 'high' : cat.includes('moderate') ? 'moderate' : 'low';
+        }
+      } catch (err) {
+        document.getElementById('pollen-content').innerHTML = `<div class="empty-state"><span class="big-emoji">⚠️</span><p>${err.message}</p></div>`;
+      }
+    }
+    function renderPollen(data) {
+      const forecast = data.forecast || [];
+      if (forecast.length === 0) {
+        document.getElementById('pollen-content').innerHTML = '<div class="empty-state"><span class="big-emoji">🌿</span><p>No pollen data available.</p></div>';
+        return;
+      }
+      const typeIcons = { GRASS: '🌾', TREE: '🌳', WEED: '🌿' };
+      const days = forecast.map((day, i) => {
+        const dateLabel = i === 0 ? 'Today' : i === 1 ? 'Tomorrow' : day.date;
+        const types = day.types || {};
+        const plants = day.plants || [];
+        const typeRows = Object.entries(types).map(([code, t]) => `
+          <div class="pollen-type-row">
+            <div class="pollen-type-name">
+              <div class="pollen-dot" style="background:${t.color}"></div>
+              ${typeIcons[code] || '🌱'} ${t.name}
+              ${!t.in_season ? '<span style="font-size:0.72rem;color:var(--ink-mute);font-weight:400">(off season)</span>' : ''}
+            </div>
+            <span class="pollen-level" style="color:${t.color}">${(t.category || '—').replace('_', ' ')}</span>
+          </div>`).join('');
+        const plantChips = plants.length > 0 ? `<div style="margin-top:1rem"><div style="font-size:0.74rem;font-weight:600;color:var(--ink-mute);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px">Active plants</div>${plants.map(pl => `<span class="plant-chip"><span style="width:8px;height:8px;border-radius:50%;background:${pl.color};display:inline-block"></span>${pl.name}</span>`).join('')}</div>` : '';
+        const rec = day.recommendation ? `<div style="margin-top:1rem;padding:10px 14px;background:rgba(199,185,255,0.2);border-radius:10px;font-size:0.82rem;color:var(--ink-soft);line-height:1.55">💡 ${day.recommendation}</div>` : '';
+        return `
+          <div class="glass pollen-card">
+            <div class="pollen-date-label">${dateLabel}</div>
+            <div class="pollen-hero-bar" style="background:${day.overall_color}">
+              <div class="pollen-score-circle">${day.overall_value}</div>
+              <div>
+                <div style="font-weight:700;font-size:1rem">${(day.overall_category || '').replace(/_/g, ' ')}</div>
+                <div style="font-size:0.85rem;opacity:0.9">${day.asthma_risk}</div>
+              </div>
+            </div>
+            ${typeRows}${plantChips}${rec}
+          </div>`;
+      }).join('');
+      document.getElementById('pollen-content').innerHTML = `
+        <div class="glass" style="padding:14px 18px;margin-bottom:1rem;font-size:0.86rem;color:var(--ink-soft)">📍 <b style="color:var(--ink)">${data.locationName || 'Your Location'}</b> &nbsp;|&nbsp; ${data.days}-day forecast</div>
+        <div class="pollen-day-grid">${days}</div>`;
+    }
+
+    // ============== TIPS ==============
+    async function loadTips() {
+      try { allTips = await apiFetch('/tips'); renderTips(allTips); }
+      catch { allTips = getHardcodedTips(); renderTips(allTips); }
+    }
+    function renderTips(tips) {
+      const grid = document.getElementById('tips-grid');
+      if (!tips || tips.length === 0) { grid.innerHTML = '<div class="empty-state"><span class="big-emoji">💡</span><p>No tips found</p></div>'; return; }
+      grid.innerHTML = tips.map(t => `
+        <div class="glass tip-card">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:0.6rem">
+            <span class="tip-badge badge-${t.severity || 'low'}">${severityIcon(t.severity)} ${t.severity || 'general'}</span>
+            <span class="tip-badge badge-${t.category || 'general'}">${t.category || 'general'}</span>
+          </div>
+          <div class="tip-title">${t.title}</div>
+          <div class="tip-content">${t.content}</div>
+        </div>`).join('');
+    }
+    function severityIcon(s) { return s === 'critical' ? '🔴' : s === 'moderate' ? '🟡' : '🟢'; }
+    function filterTips(category, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderTips(category === 'all' ? allTips : allTips.filter(t => t.category === category));
+    }
+    function getHardcodedTips() {
+      return [
+        { id: 1, title: 'Always Carry Your Rescue Inhaler', content: 'Keep your short-acting bronchodilator with you at all times.', category: 'emergency', severity: 'critical' },
+        { id: 2, title: 'Identify Your Triggers', content: 'Common triggers: dust mites, pet dander, pollen, mold, smoke, cold air, exercise.', category: 'prevention', severity: 'moderate' },
+        { id: 3, title: 'Follow the 4-4-4 Rule During an Attack', content: 'Take 4 puffs of your reliever, wait 4 minutes, take 4 more if no improvement.', category: 'emergency', severity: 'critical' },
+        { id: 4, title: 'Use a Peak Flow Meter Daily', content: 'Monitoring PEFR daily helps detect early warning signs.', category: 'monitoring', severity: 'moderate' },
+        { id: 5, title: 'Create an Asthma Action Plan', content: 'Work with your doctor on a written plan with Green/Yellow/Red zones.', category: 'management', severity: 'moderate' },
+        { id: 6, title: 'Proper Inhaler Technique', content: 'A spacer improves delivery by 30%.', category: 'medication', severity: 'low' },
+      ];
+    }
+
+    // ============== EMERGENCY ==============
+    let currentErLat = null, currentErLng = null, currentErTitle = null;
+    async function loadNearbyRooms(type = 'er', presetLat = null, presetLng = null, presetTitle = null, forceGeolocate = false) {
+      const grid = document.getElementById('er-grid');
+      if (presetLat && presetLng) {
+        currentErLat = presetLat; currentErLng = presetLng; currentErTitle = presetTitle;
+        document.getElementById('location-title').textContent = presetTitle || 'Searched Location';
+        document.getElementById('location-coords').textContent = `${presetLat.toFixed(4)}, ${presetLng.toFixed(4)}`;
+        fetchNearbyRoomsOptions(presetLat, presetLng, type);
+        return;
+      }
+      if (!forceGeolocate && currentErLat && currentErLng) {
+        fetchNearbyRoomsOptions(currentErLat, currentErLng, type);
+        return;
+      }
+      grid.innerHTML = '<div class="loading-state"><div class="big-spinner"></div><p>Getting your location…</p></div>';
+      navigator.geolocation.getCurrentPosition(async pos => {
+        const { latitude, longitude } = pos.coords;
+        currentErLat = latitude; currentErLng = longitude; currentErTitle = 'Your Location';
+        document.getElementById('location-title').textContent = 'Your Location';
+        document.getElementById('location-coords').textContent = `${latitude.toFixed(4)}, ${longitude.toFixed(4)}`;
+        fetchNearbyRoomsOptions(latitude, longitude, type);
+      }, () => grid.innerHTML = '<div class="empty-state"><span class="big-emoji">📍</span><p>Location denied.</p></div>',
+        { timeout: 10000, enableHighAccuracy: true });
+    }
+    async function fetchNearbyRoomsOptions(latitude, longitude, type) {
+      const grid = document.getElementById('er-grid');
+      const center = { lat: latitude, lng: longitude };
+      if (!window.google || !google.maps) {
+        grid.innerHTML = '<div class="empty-state"><span class="big-emoji">⚠️</span><p>Maps not loaded yet.</p></div>';
+        return;
+      }
+      googleMap = new google.maps.Map(document.getElementById('map'), {
+        center, zoom: 13, mapTypeControl: false, streetViewControl: false,
+        styles: [{ featureType: 'poi', elementType: 'labels', stylers: [{ visibility: 'off' }] }]
+      });
+      new google.maps.Marker({
+        position: center, map: googleMap, title: 'You are here',
+        icon: { path: google.maps.SymbolPath.CIRCLE, scale: 10, fillColor: '#6b5dff', fillOpacity: 1, strokeColor: '#ffffff', strokeWeight: 3 }
+      });
+      let searchTxt = type === 'cvs' ? 'Pharmacies' : type === 'hospital' ? 'Hospitals' : 'Emergency Rooms';
+      grid.innerHTML = `<div class="loading-state"><div class="big-spinner"></div><p>Searching ${searchTxt}…</p></div>`;
+      try {
+        const data = await apiFetch(`/emergency/nearby?lat=${latitude}&lon=${longitude}&radius=8046&type=${type}`);
+        const rooms = data.rooms || [];
+        markers.forEach(m => m.setMap(null)); markers = [];
+        if (rooms.length === 0) { grid.innerHTML = `<div class="empty-state"><span class="big-emoji">🏥</span><p>No ${searchTxt} within 5 miles</p></div>`; return; }
+        rooms.forEach((r, i) => {
+          const marker = new google.maps.Marker({
+            position: { lat: r.latitude, lng: r.longitude }, map: googleMap, title: r.name,
+            label: { text: String(i + 1), color: 'white', fontWeight: 'bold', fontSize: '12px' },
+            icon: { path: google.maps.SymbolPath.CIRCLE, scale: 16, fillColor: '#6b5dff', fillOpacity: 1, strokeColor: '#ffffff', strokeWeight: 2 }
+          });
+          markers.push(marker);
+        });
+        const bounds = new google.maps.LatLngBounds(); bounds.extend(center);
+        rooms.forEach(r => bounds.extend({ lat: r.latitude, lng: r.longitude }));
+        googleMap.fitBounds(bounds);
+        grid.innerHTML = rooms.map((r, i) => {
+          const waitClass = r.wait_time_minutes < 20 ? 'wait-low' : r.wait_time_minutes < 40 ? 'wait-mid' : 'wait-high';
+          const waitLabel = r.wait_time_minutes < 20 ? '🟢' : r.wait_time_minutes < 40 ? '🟡' : '🔴';
+          return `
+            <div class="glass er-card" onclick="focusMarker(${i},${r.latitude},${r.longitude})">
+              <div class="er-header">
+                <div style="display:flex;align-items:center;gap:8px"><div style="width:26px;height:26px;border-radius:50%;background:var(--indigo);color:white;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700">${i + 1}</div><div class="er-name">${r.name}</div></div>
+                <div class="er-dist">📍 ${r.distance_mi} mi</div>
+              </div>
+              <div class="er-meta">
+                <div class="er-meta-row"><span class="icon">📌</span>${r.address}</div>
+                ${r.phone ? `<div class="er-meta-row"><span class="icon">📞</span><a href="tel:${r.phone}" style="color:var(--indigo);text-decoration:none" onclick="event.stopPropagation()">${r.phone}</a></div>` : ''}
+                <div class="er-meta-row"><span class="icon">${r.is_open_24h ? '✅' : '🕐'}</span><span class="open-badge ${r.is_open_24h ? 'open' : 'closed'}">${r.is_open_24h ? 'Open 24h' : 'Check Hours'}</span></div>
+              </div>
+              <div class="er-footer">
+                <div class="wait-badge ${waitClass}">${waitLabel} ~${r.wait_time_minutes}min</div>
+                <a href="https://www.google.com/maps/dir/?api=1&destination=${r.latitude},${r.longitude}" target="_blank" class="btn-directions" onclick="event.stopPropagation()">🗺️ Directions</a>
+              </div>
+            </div>`;
+        }).join('');
+      } catch (err) {
+        grid.innerHTML = `<div class="empty-state"><span class="big-emoji">⚠️</span><p>${err.message}</p></div>`;
+      }
+    }
+    function focusMarker(index, lat, lng) {
+      if (!googleMap || !markers[index]) return;
+      googleMap.panTo({ lat, lng }); googleMap.setZoom(15);
+      markers[index].setAnimation(google.maps.Animation.BOUNCE);
+      setTimeout(() => markers[index].setAnimation(null), 2000);
+    }
+
+    // ============== SOS ==============
+    function openSOS() { document.getElementById('sos-modal').classList.add('active'); }
+    function closeSOS() {
+      document.getElementById('sos-modal').classList.remove('active');
+      if (typeof stopVoiceAssistant === 'function') stopVoiceAssistant();
+    }
+    document.getElementById('sos-modal').addEventListener('click', e => { if (e.target === e.currentTarget) closeSOS(); });
+
+    // ============== GEOCODING SEARCH ==============
+    async function searchLocation(mode) {
+      let query = '';
+      if (mode === 'aqi') query = document.getElementById('aqi-search').value;
+      if (mode === 'pollen') query = document.getElementById('pollen-search').value;
+      if (mode === 'er') query = document.getElementById('er-search').value;
+      if (!query.trim()) return;
+      const contentId = mode === 'aqi' ? 'aqi-content' : mode === 'pollen' ? 'pollen-content' : 'er-grid';
+      document.getElementById(contentId).innerHTML = '<div class="loading-state"><div class="big-spinner"></div><p>Searching…</p></div>';
+      if (!window.google || !google.maps || !google.maps.Geocoder) {
+        document.getElementById(contentId).innerHTML = '<div class="empty-state"><span class="big-emoji">⚠️</span><p>Maps API not loaded.</p></div>';
+        return;
+      }
+      const geocoder = new google.maps.Geocoder();
+      geocoder.geocode({ address: query }, (results, status) => {
+        if (status === 'OK' && results[0]) {
+          const lat = results[0].geometry.location.lat();
+          const lng = results[0].geometry.location.lng();
+          let addr = results[0].formatted_address;
+          if (mode !== 'er') {
+            const parts = addr.split(',');
+            if (parts.length > 2) addr = parts.slice(0, parts.length - 1).join(',').trim();
+          }
+          if (mode === 'aqi') fetchAirQuality(lat, lng, addr);
+          else if (mode === 'pollen') fetchPollenForecast(lat, lng, addr);
+          else if (mode === 'er') loadNearbyRooms('er', lat, lng, addr);
+        } else {
+          document.getElementById(contentId).innerHTML = `<div class="empty-state"><span class="big-emoji">⚠️</span><p>Location not found</p></div>`;
+        }
+      });
+    }
+
+    // ============== TOAST ==============
+    function showToast(msg, type = '') {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.className = `toast show ${type}`;
+      setTimeout(() => t.className = 'toast', 3000);
+    }
+
+    // ============== MULTI-TRIGGER LIVE MONITOR ==============
+    let selectedDemoMonth = null;
+    function ensureMonthStrip() {
+      const strip = document.getElementById('month-strip');
+      if (!strip || strip.children.length) return;
+      const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+      const curr = new Date().getMonth() + 1;
+      months.forEach((nm, i) => {
+        const idx = i + 1;
+        const c = document.createElement('div');
+        c.className = 'month-chip' + (idx === curr ? ' active' : '');
+        c.textContent = nm;
+        c.onclick = () => {
+          document.querySelectorAll('#month-strip .month-chip').forEach(x => x.classList.remove('active'));
+          c.classList.add('active');
+          selectedDemoMonth = idx;
+          loadLiveTriggers();
+        };
+        strip.appendChild(c);
+      });
+    }
+
+    async function loadLiveTriggers() {
+      ensureMonthStrip();
+      const grid = document.getElementById('trigger-grid');
+      grid.innerHTML = '<div class="loading-state" style="grid-column:1/-1"><div class="big-spinner"></div><p>Fusing live trigger signals…</p></div>';
+      let lat = 37, lon = -122;
+      try {
+        const pos = await new Promise((res, rej) => navigator.geolocation.getCurrentPosition(res, rej, { timeout: 4000 }));
+        lat = pos.coords.latitude; lon = pos.coords.longitude;
+      } catch {}
+      const params = new URLSearchParams({
+        lat: lat, lon: lon,
+        aqi: currentAQIData.aqi_raw || 60,
+        pollen: currentPollenData.level || 'low'
+      });
+      if (selectedDemoMonth) params.set('month', selectedDemoMonth);
+      try {
+        const d = await apiFetch('/api/triggers/live?' + params.toString());
+        document.getElementById('trig-composite').textContent = Math.round(d.composite);
+        document.getElementById('trig-level').textContent = `${d.level.replace('_',' ').toUpperCase()} composite risk · ${d.month}`;
+        document.getElementById('trig-level').style.color = d.color;
+        grid.innerHTML = d.triggers.map(t => `
+          <div class="glass trigger-tile" style="--accent:${t.color}">
+            <div class="ti-head">
+              <div class="ti-icon">${t.icon}</div>
+              <div class="ti-level" style="background:${t.color}">${t.level.replace('_',' ')}</div>
+            </div>
+            <div class="ti-name">${t.name}</div>
+            <div class="ti-value">${t.value}</div>
+            <div class="ti-note">${t.note}</div>
+            ${t.action ? `<div class="ti-action">💡 ${t.action}</div>` : ''}
+          </div>
+        `).join('');
+
+        // Auto-trigger critical alert if composite very high
+        if (d.composite >= 80) {
+          maybeTriggerCritical('Composite trigger risk ' + Math.round(d.composite) + '/100', d.triggers.filter(t => t.score > 30).map(t => t.name).join(', '));
+        }
+      } catch (err) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1"><span class="big-emoji">⚠️</span><p>${err.message}</p></div>`;
+      }
+    }
+
+    // ============== SEASONAL CALENDAR ==============
+    async function loadSeasonal() {
+      let lat = 37;
+      try {
+        const pos = await new Promise((res, rej) => navigator.geolocation.getCurrentPosition(res, rej, { timeout: 3000 }));
+        lat = pos.coords.latitude;
+      } catch {}
+      try {
+        const d = await apiFetch(`/api/seasonal/calendar?lat=${lat}`);
+        document.getElementById('prewarn-text').textContent = d.prewarn_message;
+        const strip = document.getElementById('calendar-strip');
+        const cur = d.current_month;
+        strip.innerHTML = d.windows.map((w, i) => `
+          <div class="calendar-cell ${i + 1 === cur ? 'current' : ''}" style="background:${w.color}33;border-color:${i + 1 === cur ? 'var(--indigo)' : 'transparent'}" onclick="showSeasonMonth(${i})" id="sc-${i}">
+            <div class="mname">${w.month.slice(0,3)}</div>
+            <div class="mscore" style="color:${w.color === '#7eecc7' ? '#047857' : (w.color === '#ffd47e' ? '#92400e' : '#9f1239')}">${w.score}</div>
+            <div class="micons">${w.icons.slice(0, 2).join('')}</div>
+          </div>
+        `).join('');
+        window.seasonalWindows = d.windows;
+        showSeasonMonth(cur - 1);
+      } catch (err) {
+        document.getElementById('season-detail').innerHTML = `<div class="empty-msg"><div class="ico">⚠️</div><p>${err.message}</p></div>`;
+      }
+    }
+
+    function showSeasonMonth(i) {
+      const w = window.seasonalWindows[i];
+      if (!w) return;
+      document.getElementById('season-detail').innerHTML = `
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:0.5rem">
+          <h3>${w.month}</h3>
+          <span style="padding:6px 14px;border-radius:100px;background:${w.color}33;color:${w.color === '#7eecc7' ? '#047857' : (w.color === '#ffd47e' ? '#92400e' : '#9f1239')};font-weight:600;font-size:0.84rem">${w.risk_level.replace('_',' ').toUpperCase()} · ${w.score}/100</span>
+        </div>
+        <div class="trigger-list-season">
+          ${w.triggers.map((t, j) => `<div class="trigger-chip-season"><div class="ico">${w.icons[j] || '⚠️'}</div><div class="nm">${t}</div></div>`).join('')}
+        </div>
+        <div style="margin-top:1.2rem;padding:14px;background:rgba(199,185,255,0.2);border-radius:12px;font-size:0.9rem;color:var(--ink-soft);line-height:1.55"><b style="color:var(--ink)">💡 Advice:</b> ${w.advice}</div>
+        <div style="margin-top:8px;font-size:0.82rem;color:var(--ink-mute)">Lumen pre-warns you ${w.prewarn_days} days before this window typically starts.</div>
+      `;
+    }
+
+    // ============== CRITICAL ALERT (BYPASS SILENT) ==============
+    let criticalAudio = null;
+    function maybeTriggerCritical(title, msg) {
+      // Don't spam — once per session unless dismissed
+      if (window.__criticalShownThisSession) return;
+      window.__criticalShownThisSession = true;
+      openCritical(title, msg);
+    }
+    function openCritical(title, msg) {
+      document.getElementById('critical-title').textContent = title || 'Critical Asthma Alert';
+      document.getElementById('critical-msg').textContent = msg || 'Your readings indicate a high-risk respiratory state.';
+      document.getElementById('critical-overlay').classList.add('active');
+      // Vibrate (mobile)
+      if (navigator.vibrate) navigator.vibrate([400, 200, 400, 200, 400]);
+      // Audio alarm (simulates Critical Alert that bypasses silent mode in native apps)
+      playCriticalAudio();
+    }
+    function closeCritical() {
+      document.getElementById('critical-overlay').classList.remove('active');
+      if (criticalAudio) { criticalAudio.stop(); criticalAudio = null; }
+    }
+    function playCriticalAudio() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const o = ctx.createOscillator();
+        const g = ctx.createGain();
+        o.connect(g); g.connect(ctx.destination);
+        o.type = 'sine';
+        o.frequency.setValueAtTime(880, ctx.currentTime);
+        o.frequency.setValueAtTime(660, ctx.currentTime + 0.25);
+        o.frequency.setValueAtTime(880, ctx.currentTime + 0.5);
+        o.frequency.setValueAtTime(660, ctx.currentTime + 0.75);
+        g.gain.setValueAtTime(0.001, ctx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.35, ctx.currentTime + 0.05);
+        g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 1.5);
+        o.start();
+        o.stop(ctx.currentTime + 1.5);
+        criticalAudio = { stop: () => { try { o.stop(); ctx.close(); } catch {} } };
+      } catch {}
+    }
+    function testCriticalAlert() {
+      window.__criticalShownThisSession = false;
+      openCritical('🚨 Asthma Critical Alert', 'Demo: in a real flare, this alert pierces silent mode + Do Not Disturb (iOS Critical Alerts entitlement / Android setBypassDnd). It would also vibrate, send an SMS to your emergency contact, and dispatch an Apple Watch haptic.');
+    }
+
+    // ============== INHALER GEOFENCE ==============
+    let homeZone = JSON.parse(localStorage.getItem('lumen_home_zone') || 'null');
+    function refreshGeofenceBanner() {
+      const b = document.getElementById('geofence-banner');
+      const t = document.getElementById('geo-title');
+      const m = document.getElementById('geo-msg');
+      if (!homeZone) {
+        b.className = 'geofence-banner';
+        t.textContent = 'Inhaler Geofence — Standby';
+        m.textContent = 'Set your home zone so Lumen can remind you to bring your meds when you leave. In production: enables iOS Critical Alerts + Bluetooth inhaler-tag verification.';
+        return;
+      }
+      b.className = 'geofence-banner safe';
+      t.textContent = '🏠 Home zone set';
+      m.textContent = `Lumen is watching a 100m radius around your home. When you cross the boundary, you'll be prompted with an inhaler & medication checklist.`;
+    }
+    function setHomeZone() {
+      navigator.geolocation.getCurrentPosition(pos => {
+        homeZone = { lat: pos.coords.latitude, lon: pos.coords.longitude };
+        localStorage.setItem('lumen_home_zone', JSON.stringify(homeZone));
+        refreshGeofenceBanner();
+        showToast('🏠 Home zone set successfully', 'success');
+      }, () => showToast('Location permission needed', 'error'));
+    }
+    function simulateLeavingHome() {
+      const b = document.getElementById('geofence-banner');
+      const t = document.getElementById('geo-title');
+      const m = document.getElementById('geo-msg');
+      b.className = 'geofence-banner danger';
+      t.textContent = '🚪 You\'re leaving home — quick med check';
+      m.innerHTML = `
+        Bluetooth check: <b>Inhaler tag</b> ... <span id="bt-status" style="color:#9f1239;font-weight:700">not detected nearby</span>. Confirm you have everything:
+        <div class="inhaler-check" id="inhaler-check">
+          <div class="check-item" onclick="toggleCheck(this)"><div class="ico">💨</div><div class="name">Rescue inhaler</div><div class="stat">tap to confirm</div></div>
+          <div class="check-item" onclick="toggleCheck(this)"><div class="ico">💊</div><div class="name">Controller</div><div class="stat">tap to confirm</div></div>
+          <div class="check-item" onclick="toggleCheck(this)"><div class="ico">🌬️</div><div class="name">Spacer</div><div class="stat">tap to confirm</div></div>
+          <div class="check-item" onclick="toggleCheck(this)"><div class="ico">📋</div><div class="name">Action plan</div><div class="stat">tap to confirm</div></div>
+        </div>
+        <div style="margin-top:10px;font-size:0.78rem;color:var(--ink-mute)">🔵 Production: paired Apple AirTag or Propeller Health cap on your inhaler verifies physical presence — no honesty system needed.</div>
+      `;
+    }
+    function toggleCheck(el) {
+      el.classList.toggle('checked');
+      const stat = el.querySelector('.stat');
+      stat.textContent = el.classList.contains('checked') ? '✓ confirmed' : 'tap to confirm';
+      const total = document.querySelectorAll('#inhaler-check .check-item').length;
+      const done = document.querySelectorAll('#inhaler-check .check-item.checked').length;
+      if (done === total) {
+        showToast('✅ All meds confirmed. Safe travels.', 'success');
+        setTimeout(refreshGeofenceBanner, 1500);
+      }
+    }
+
+    // ============== SMS PREVIEW ==============
+    async function previewSMS() {
+      const phone = document.getElementById('sms-phone').value || '+1 555-555-5555';
+      try {
+        const d = await apiFetch('/api/sms/preview', {
+          method: 'POST',
+          body: JSON.stringify({
+            phone,
+            city: currentAQIData.city || 'Your area',
+            aqi: currentAQIData.aqi_raw || 78,
+            pollen_level: currentPollenData.level || 'moderate',
+            risk_score: 0,
+            reminders: true
+          })
+        });
+        const mock = document.getElementById('sms-mock');
+        mock.style.display = 'block';
+        document.getElementById('sms-mock-phone').textContent = phone;
+        document.getElementById('sms-mock-body').innerHTML = d.messages.map(m => `
+          <div class="sms-time">${m.time}</div>
+          <div class="sms-bubble">
+            <div class="sms-from">LUMEN · ${m.kind}</div>
+            ${m.body}
+          </div>
+        `).join('') + `<div style="text-align:center;color:rgba(255,255,255,0.5);font-size:0.7rem;margin-top:1rem;line-height:1.5">Cost: $${(d.cost_per_message_usd * 3).toFixed(4)}/day per user<br/>≈ $8.20/year via Twilio<br/>Works on any cellular device, no app required</div>`;
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
+    }
+
+    // ============== ATTACK PREDICTOR ==============
+    const predictScenarios = {
+      baseline: {
+        current_peak_flow: 458, current_spo2: 97.6, current_hrv: 56, current_resting_hr: 70,
+        current_night_cough: 2, rescue_uses_last_7d: 1,
+        aqi: 50, pollen_level: 'low', virus_wave_high: false, season_high_risk: false, barometric_drop: false
+      },
+      rising: {
+        current_peak_flow: 425, current_spo2: 96.8, current_hrv: 48, current_resting_hr: 75,
+        current_night_cough: 4, rescue_uses_last_7d: 3,
+        aqi: 105, pollen_level: 'high', virus_wave_high: false, season_high_risk: true, barometric_drop: true
+      },
+      preflare: {
+        current_peak_flow: 380, current_spo2: 95.4, current_hrv: 39, current_resting_hr: 82,
+        current_night_cough: 7, rescue_uses_last_7d: 5,
+        aqi: 145, pollen_level: 'very_high', virus_wave_high: true, season_high_risk: true, barometric_drop: true
+      },
+      critical: {
+        current_peak_flow: 305, current_spo2: 93.2, current_hrv: 28, current_resting_hr: 96,
+        current_night_cough: 12, rescue_uses_last_7d: 9,
+        aqi: 178, pollen_level: 'very_high', virus_wave_high: true, season_high_risk: true, barometric_drop: true
+      }
+    };
+
+    const fixedBaseline = {
+      baseline_peak_flow: 460, baseline_peak_flow_sd: 22,
+      baseline_spo2: 97.5, baseline_spo2_sd: 0.6,
+      baseline_hrv: 56, baseline_hrv_sd: 7,
+      baseline_resting_hr: 68, baseline_resting_hr_sd: 5,
+      baseline_night_cough: 2, baseline_rescue_uses_7d: 1
+    };
+
+    async function runPrediction(el, scen) {
+      document.querySelectorAll('.scenario-card').forEach(c => c.classList.remove('active'));
+      el.classList.add('active');
+
+      const hero = document.getElementById('predict-hero');
+      document.getElementById('pred-prob').textContent = '…';
+      document.getElementById('pred-window').textContent = 'Forecasting…';
+      document.getElementById('pred-level').textContent = '…';
+      document.getElementById('pred-action').textContent = 'Comparing signals against your 14-day baseline…';
+      document.getElementById('signal-grid').innerHTML = '<div class="loading-state" style="grid-column:1/-1"><div class="big-spinner"></div><p>Computing baseline deviations + environmental load…</p></div>';
+
+      const body = Object.assign({}, fixedBaseline, predictScenarios[scen]);
+      try {
+        const d = await apiFetch('/api/predict/attack', { method: 'POST', body: JSON.stringify(body) });
+        renderPrediction(d, scen);
+
+        // Auto-fire critical alert if probability is very high
+        if (d.probability >= 75) {
+          window.__criticalShownThisSession = false;
+          setTimeout(() => maybeTriggerCritical(`Predicted asthma flare incoming (${Math.round(d.probability)}%)`, `Lumen forecasts an exacerbation within ${d.window}. ${d.action}`), 800);
+        }
+      } catch (err) {
+        document.getElementById('signal-grid').innerHTML = `<div class="empty-state" style="grid-column:1/-1"><span class="big-emoji">⚠️</span><p>${err.message}</p></div>`;
+      }
+    }
+
+    function renderPrediction(d, scen) {
+      document.getElementById('pred-prob').textContent = Math.round(d.probability);
+      document.getElementById('pred-window').textContent = `Forecast window: ${d.window}`;
+      document.getElementById('pred-level').textContent = d.level;
+      document.getElementById('pred-action').textContent = d.action;
+
+      const grid = document.getElementById('signal-grid');
+      grid.innerHTML = d.signals.map(s => `
+        <div class="signal-card severity-${s.severity}">
+          <div class="signal-head">
+            <div class="signal-ico">${s.icon}</div>
+            <div class="signal-sev severity-${s.severity}">${s.severity}</div>
+          </div>
+          <div class="signal-name">${s.name}</div>
+          <div class="signal-vals">
+            <span>baseline: <b>${s.baseline}</b></span>
+            <span>now: <b style="color:var(--ink)">${s.current}</b></span>
+          </div>
+          <div class="signal-delta">${s.delta_sd > 0 ? '+' : ''}${s.delta_sd.toFixed(1)} SD</div>
+          <div class="signal-note">${s.note}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('predict-narrative-wrap').hidden = false;
+      document.getElementById('pred-narrative').innerHTML = d.narrative;
+
+      const ul = document.getElementById('citation-ul');
+      ul.innerHTML = d.citations.map(c => `<li>${c}</li>`).join('');
+    }
+
+    // Hook into showPage to lazy-load these views
+    const _origShowPage = showPage;
+    showPage = function(name) {
+      _origShowPage(name);
+      if (name === 'triggers') loadLiveTriggers();
+      if (name === 'seasonal') loadSeasonal();
+    };
+    refreshGeofenceBanner();
+  </script>
+
+  <script>
+    async function loadGoogleMaps() {
+      try {
+        const res = await fetch('/config');
+        const config = await res.json();
+        if (config.google_maps_key) {
+          const script = document.createElement('script');
+          script.src = `https://maps.googleapis.com/maps/api/js?key=${config.google_maps_key}`;
+          document.head.appendChild(script);
+        }
+      } catch (e) { console.warn('Maps config not available'); }
+    }
+    loadGoogleMaps().then(() => checkAuth()).catch(() => checkAuth());
+
+    // Register Service Worker for offline / PWA
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>

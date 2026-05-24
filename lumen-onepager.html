@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Lumen — One-Pager</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    @page { size: letter; margin: 0; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { background: #f6f5ff; font-family: 'Inter', sans-serif; color: #1a1830; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+    .page {
+      width: 8.5in;
+      height: 11in;
+      padding: 0.45in 0.5in;
+      background: #f6f5ff;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Background aurora */
+    .orb { position: absolute; border-radius: 50%; filter: blur(60px); opacity: 0.5; }
+    .o1 { width: 360px; height: 360px; background: #c7b9ff; top: -100px; left: -80px; }
+    .o2 { width: 280px; height: 280px; background: #a8e6f0; top: 30%; right: -80px; }
+    .o3 { width: 240px; height: 240px; background: #ffd6e7; bottom: -80px; left: 30%; opacity: 0.4; }
+
+    .content { position: relative; z-index: 1; height: 100%; display: flex; flex-direction: column; }
+
+    /* Header */
+    header { display: flex; align-items: center; justify-content: space-between; padding-bottom: 12px; border-bottom: 1px solid rgba(123, 117, 168, 0.2); margin-bottom: 14px; }
+    .logo-wrap { display: flex; align-items: center; gap: 12px; }
+    .logo {
+      width: 46px; height: 46px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #6b5dff 0%, #c7b9ff 50%, #a8e6f0 100%);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px;
+      box-shadow: 0 8px 24px rgba(107, 93, 255, 0.3);
+    }
+    .brand { font-family: 'DM Serif Display', serif; font-size: 28px; letter-spacing: -0.02em; color: #1a1830; line-height: 1; }
+    .brand small { font-family: 'Inter', sans-serif; display: block; font-size: 9px; font-weight: 600; color: #4338ca; letter-spacing: 0.16em; text-transform: uppercase; margin-top: 3px; }
+    .badge-row { display: flex; gap: 6px; }
+    .badge {
+      font-size: 8px; font-weight: 700;
+      padding: 4px 8px; border-radius: 100px;
+      background: rgba(199, 185, 255, 0.4);
+      color: #4338ca;
+      letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .badge.live { background: rgba(184, 240, 212, 0.55); color: #047857; }
+    .badge.ai { background: linear-gradient(135deg, rgba(199,185,255,0.5), rgba(168,230,240,0.5)); }
+
+    /* Tagline */
+    .tagline {
+      font-family: 'DM Serif Display', serif;
+      font-size: 19px;
+      letter-spacing: -0.015em;
+      color: #1a1830;
+      line-height: 1.25;
+      margin-bottom: 6px;
+      max-width: 6.5in;
+    }
+    .subtagline { font-size: 10px; color: #4b4866; line-height: 1.45; max-width: 7.2in; margin-bottom: 14px; }
+
+    /* 2-col grid */
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; flex: 1; }
+    .card {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(123, 117, 168, 0.15);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+    .card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #4338ca;
+      margin-bottom: 8px;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .card h3 .num {
+      width: 18px; height: 18px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #6b5dff, #4338ca);
+      color: white;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 10px; font-weight: 700; letter-spacing: 0;
+    }
+    .card p, .card li { font-size: 9.5px; color: #1a1830; line-height: 1.55; }
+    .card ul { list-style: none; padding: 0; }
+    .card ul li { padding-left: 12px; position: relative; margin-bottom: 4px; }
+    .card ul li::before { content: '▸'; position: absolute; left: 0; color: #6b5dff; font-weight: 700; }
+    .card b { color: #4338ca; font-weight: 700; }
+    .card .small { font-size: 8.5px; color: #4b4866; }
+
+    /* Stats strip */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      padding: 10px 14px;
+      background: linear-gradient(135deg, rgba(26, 24, 48, 0.95), rgba(67, 56, 202, 0.92));
+      border-radius: 14px;
+      color: white;
+      margin-bottom: 12px;
+    }
+    .stats .item { text-align: center; }
+    .stats .num { font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 700; letter-spacing: -0.02em; }
+    .stats .lbl { font-size: 7.5px; opacity: 0.8; letter-spacing: 0.08em; text-transform: uppercase; margin-top: 1px; font-weight: 500; }
+
+    /* Modules row */
+    .modules {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin: 6px 0 0;
+    }
+    .module {
+      padding: 8px 6px;
+      background: rgba(255,255,255,0.7);
+      border: 1px solid rgba(123, 117, 168, 0.15);
+      border-radius: 10px;
+      text-align: center;
+    }
+    .module .mi { font-size: 16px; margin-bottom: 2px; }
+    .module .mn { font-family: 'Space Grotesk', sans-serif; font-size: 9px; font-weight: 700; color: #1a1830; letter-spacing: -0.01em; }
+    .module .md { font-size: 7.5px; color: #4b4866; line-height: 1.3; margin-top: 2px; }
+
+    /* Bottom row */
+    .bottom { display: grid; grid-template-columns: 1.4fr 1fr; gap: 12px; margin-top: 12px; }
+
+    .stack-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px 16px;
+    }
+    .stack-grid .item { display: flex; gap: 6px; align-items: flex-start; font-size: 9px; line-height: 1.4; color: #1a1830; }
+    .stack-grid .item b { color: #4338ca; font-weight: 700; }
+
+    .team-card { background: linear-gradient(135deg, rgba(199,185,255,0.4), rgba(168,230,240,0.3)); border-color: rgba(107, 93, 255, 0.25); }
+
+    .team-row { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .avatar { width: 22px; height: 22px; border-radius: 50%; background: linear-gradient(135deg, #6b5dff, #c7b9ff); color: white; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; flex-shrink: 0; }
+    .team-name { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 9.5px; color: #1a1830; }
+    .team-role { font-size: 8.5px; color: #4b4866; }
+    .team-fill { color: #be123c; font-style: italic; font-size: 8.5px; }
+
+    .ask {
+      margin-top: 10px;
+      padding: 8px 12px;
+      background: linear-gradient(135deg, rgba(255, 214, 231, 0.5), rgba(255, 247, 200, 0.5));
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      border-radius: 12px;
+      font-size: 9px;
+      color: #1a1830;
+      line-height: 1.5;
+    }
+    .ask b { color: #be123c; font-weight: 700; }
+
+    footer {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(123, 117, 168, 0.2);
+      display: flex;
+      justify-content: space-between;
+      font-size: 8px;
+      color: #8983a8;
+    }
+    footer b { color: #4338ca; }
+
+    @media print {
+      body { background: white; }
+      .page { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="orb o1"></div>
+    <div class="orb o2"></div>
+    <div class="orb o3"></div>
+
+    <div class="content">
+      <!-- Header -->
+      <header>
+        <div class="logo-wrap">
+          <div class="logo">🫁</div>
+          <div>
+            <div class="brand">Lumen<small>Longevity AI · Asthma Intelligence</small></div>
+          </div>
+        </div>
+        <div class="badge-row">
+          <span class="badge live">● Live demo</span>
+          <span class="badge ai">✨ Claude-powered</span>
+          <span class="badge">PWA · Offline-ready</span>
+        </div>
+      </header>
+
+      <!-- Tagline -->
+      <div class="tagline">Your lungs are the strongest predictor of your lifespan — and nobody knows their lung age. Lumen tells you, tracks it, and forecasts your next asthma attack 1–7 days before it happens.</div>
+      <div class="subtagline">Lumen fuses environmental signals, wearable biometrics, and validated clinical equations through Claude AI to give every patient a personal biological lung age, a longevity impact score, and a real-time exacerbation forecast — turning a chronic condition managed reactively into one managed predictively.</div>
+
+      <!-- Stats strip -->
+      <div class="stats">
+        <div class="item"><div class="num">262M</div><div class="lbl">global asthma patients</div></div>
+        <div class="item"><div class="num">1,000+</div><div class="lbl">deaths per day · preventable</div></div>
+        <div class="item"><div class="num">21.6M</div><div class="lbl">healthy years lost annually</div></div>
+        <div class="item"><div class="num">$25B+</div><div class="lbl">global TAM by 2030</div></div>
+      </div>
+
+      <!-- 2-col main grid -->
+      <div class="grid">
+        <!-- Problem -->
+        <div class="card">
+          <h3><span class="num">1</span> The Problem</h3>
+          <ul>
+            <li>Lung function predicts mortality <b>better than cholesterol or BMI</b> (Schunemann, Buffalo Health Study) — yet zero consumer products tell you your biological lung age.</li>
+            <li>Existing asthma apps <b>log symptoms reactively</b>. None predict attacks before they happen. Validated research shows attacks are forecastable 1–7 days ahead (Frey, <i>Nature</i> 2005; AUC 0.78–0.93 across 60+ studies).</li>
+            <li>Air-quality apps tell you the air is bad. Wearables track SpO₂. Inhaler apps track puffs. <b>Nobody fuses them.</b></li>
+            <li>2.6 billion people <b>have no internet</b> — and a disproportionate share live in the worst-air-quality regions. No solution serves them.</li>
+          </ul>
+        </div>
+
+        <!-- Solution -->
+        <div class="card">
+          <h3><span class="num">2</span> Our Solution</h3>
+          <ul>
+            <li><b>LungAge</b> — biological lung age from spirometry using <b>Hankinson NHANES III</b> + Claude clinical reasoning.</li>
+            <li><b>Attack Predictor</b> — Tier 1 rule-based exacerbation forecast from 14-day personal baseline + environment, citing <b>5 peer-reviewed studies</b>.</li>
+            <li><b>Risk Now</b> — composite gauge fusing <b>10 trigger signals</b>: AQI, pollen, cold air, pressure, humidity, wildfire smoke, virus wave, mold, heat, thunderstorm asthma.</li>
+            <li><b>Critical Alerts</b> that bypass silent mode (iOS Critical Alerts + Android setBypassDnd) + <b>Inhaler Geofence</b> (Bluetooth tag verifies meds physically follow you).</li>
+            <li><b>SMS Mode</b> via Twilio reaches the 2.6B offline. <b>Seasonal Calendar</b> pre-medicate-reminds 14 days before flare windows.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Modules visual -->
+      <div class="modules">
+        <div class="module"><div class="mi">🫁</div><div class="mn">LungAge</div><div class="md">Biological lung age · Hankinson + Claude</div></div>
+        <div class="module"><div class="mi">⏳</div><div class="mn">Longevity</div><div class="md">DALY years recoverable · GBD 2019</div></div>
+        <div class="module"><div class="mi">🔮</div><div class="mn">Predict</div><div class="md">Attack forecast 1–7 days ahead</div></div>
+        <div class="module"><div class="mi">📡</div><div class="mn">Triggers</div><div class="md">10-signal real-time fusion</div></div>
+        <div class="module"><div class="mi">📅</div><div class="mn">Seasonal</div><div class="md">14-day pre-warning calendar</div></div>
+      </div>
+
+      <!-- Tech + Team row -->
+      <div class="bottom">
+        <div class="card">
+          <h3><span class="num">3</span> Tech Stack & Science</h3>
+          <div class="stack-grid">
+            <div class="item">⚙️ <span><b>Backend:</b> Go + Fiber, JWT auth, Postgres</span></div>
+            <div class="item">🧠 <span><b>AI:</b> Claude Sonnet 4.5 (clinical reasoning), Gemini Multimodal Live (voice)</span></div>
+            <div class="item">🌐 <span><b>Data:</b> Google Air Quality + Pollen, OpenWeather, NHANES III, GBD 2019</span></div>
+            <div class="item">🫁 <span><b>Clinical:</b> Hankinson eqs, GOLD staging, BTS/SIGN, GINA</span></div>
+            <div class="item">📱 <span><b>Frontend:</b> PWA, Service Worker, offline-first, glassmorphism UI</span></div>
+            <div class="item">⌚ <span><b>Wearables:</b> HealthKit + Google Health Connect schema-compatible</span></div>
+            <div class="item">📚 <span><b>Predictor citations:</b> Frey <i>Nature</i> 2005, Thamrin <i>ERJ</i> 2010, Luo 2015, Cohen 2020</span></div>
+            <div class="item">🔒 <span><b>Privacy:</b> All inference local-first, HIPAA-aligned data path</span></div>
+          </div>
+        </div>
+
+        <div class="card team-card">
+          <h3><span class="num">4</span> Team</h3>
+          <div class="team-row">
+            <div class="avatar">R</div>
+            <div>
+              <div class="team-name">Ruman Saiyed</div>
+              <div class="team-role">Founder · Full-stack engineering · Clinical-AI integration</div>
+            </div>
+          </div>
+          <div class="team-row">
+            <div class="avatar" style="background:linear-gradient(135deg,#ff8fa3,#c7b9ff)">+</div>
+            <div>
+              <div class="team-name">[Co-founder] <span class="team-fill">← edit me</span></div>
+              <div class="team-role">e.g. Pulmonologist advisor · Clinical credibility</div>
+            </div>
+          </div>
+          <div class="team-row">
+            <div class="avatar" style="background:linear-gradient(135deg,#a8e6f0,#6b5dff)">+</div>
+            <div>
+              <div class="team-name">[Designer / Commercial] <span class="team-fill">← edit me</span></div>
+              <div class="team-role">e.g. Product design · GTM strategy</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- The Ask -->
+      <div class="ask">
+        <b>The ask →</b> $500K pre-seed to (1) ship iOS + Android with Apple Watch / Health Connect ingestion, (2) sign 3 longevity-clinic pilots (Function Health profile), (3) validate Tier 2 XGBoost predictor on UK Biobank + publish. 18-month runway to 10K paying users and a Series A on a validated predictive biomarker.
+      </div>
+
+      <!-- Footer -->
+      <footer>
+        <div><b>Demo:</b> github.com/[your-handle]/lumen &nbsp;·&nbsp; live: [your-railway-url] &nbsp;·&nbsp; contact: rumansaiyed2304@gmail.com</div>
+        <div>© 2026 Lumen · Built at [hackathon name]</div>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>
